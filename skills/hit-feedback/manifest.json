@@ -1,0 +1,74 @@
+{
+  "name": "2d-hit-feedback-skillset",
+  "version": "1.0.0",
+  "description": "Complete skillset (Agent Skills, CLI tools, Godot 4 / Unity / Python scripts, shaders, presets, and automated verifiers) for heavy 2D combat hit feedback.",
+  "source": "https://www.spritecook.ai/blog/hit-stop-hit-flash-knockback-screen-shake",
+  "baseline": {
+    "tick_rate_hz": 60,
+    "reference_resolution": "320x180",
+    "reference_sprite_height_px": 60
+  },
+  "skills": [
+    {
+      "name": "2d-hit-feedback-integrator",
+      "path": "skills/2d-hit-feedback-integrator/SKILL.md",
+      "references": [
+        "skills/2d-hit-feedback-integrator/references/hit-feedback-spec.md",
+        "skills/2d-hit-feedback-integrator/references/engine-adapters.md",
+        "skills/2d-hit-feedback-integrator/references/pitfalls-checklist.md"
+      ]
+    },
+    {
+      "name": "2d-hit-feel-tuner",
+      "path": "skills/2d-hit-feel-tuner/SKILL.md"
+    },
+    {
+      "name": "2d-hit-feedback-tester",
+      "path": "skills/2d-hit-feedback-tester/SKILL.md"
+    }
+  ],
+  "scripts": {
+    "godot4": [
+      "scripts/godot4/hit_feel.gd",
+      "scripts/godot4/hit_feel_multi_hit.gd",
+      "scripts/godot4/hit_flash.gdshader",
+      "scripts/godot4/test_hit_feel.gd"
+    ],
+    "unity": [
+      "scripts/unity/HitFeelManager.cs",
+      "scripts/unity/HitFlash.shader"
+    ],
+    "generic": [
+      "scripts/generic/hit_feel_reference.py"
+    ]
+  },
+  "tools": [
+    {
+      "name": "hit_feel_scaler",
+      "path": "tools/hit_feel_scaler.py",
+      "runtime": "python3",
+      "purpose": "Scale pixel distances, velocities, and tick counts for custom resolutions, sprite sizes, and tick rates."
+    },
+    {
+      "name": "hit_feel_simulator",
+      "path": "tools/hit_feel_simulator.py",
+      "runtime": "python3",
+      "purpose": "Simulate a normal hit or killing blow tick-by-tick and inspect or export exact frame timelines."
+    },
+    {
+      "name": "hit_feel_verifier",
+      "path": "tools/hit_feel_verifier.py",
+      "runtime": "python3",
+      "purpose": "Run automated assertions for all 8 SpriteCook acceptance criteria."
+    }
+  ],
+  "presets": [
+    "tools/presets/baseline_pixel_art_320x180.json",
+    "tools/presets/light_combo_hit.json",
+    "tools/presets/heavy_greatsword_hit.json",
+    "tools/presets/disabled_all_zero.json"
+  ],
+  "prompts": [
+    "prompts/agent-integration-prompt.md"
+  ]
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pixel Art Screen Transitions — Interactive Playground</title>
+<style>
+  :root { --bg: #11131a; --panel: #1b1f2b; --text: #e8ecf4; --muted: #9aa4b8; --accent: #5eead4; --warn: #fbbf24; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; padding: 24px; gap: 18px; }
+  h1 { margin: 0; font-size: 1.35rem; letter-spacing: 0.02em; }
+  .sub { color: var(--muted); font-size: 0.9rem; margin-top: -10px; }
+  .stage { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; align-items: flex-start; max-width: 980px; width: 100%; }
+  canvas { image-rendering: pixelated; border: 2px solid #2e3548; border-radius: 8px; background: #000; width: 480px; height: 270px; }
+  .controls { background: var(--panel); border: 1px solid #2a3042; border-radius: 10px; padding: 16px; width: 320px; display: flex; flex-direction: column; gap: 12px; }
+  label { font-size: 0.82rem; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  select, input[type=range], button { font: inherit; }
+  select { background: #12151f; color: var(--text); border: 1px solid #353d54; border-radius: 6px; padding: 7px 9px; }
+  .btn-row { display: flex; gap: 8px; }
+  button { flex: 1; padding: 9px 12px; border-radius: 6px; border: none; font-weight: 600; cursor: pointer; background: var(--accent); color: #0b141a; }
+  button.secondary { background: #2c3347; color: var(--text); }
+  .stats { background: #12151f; border-radius: 6px; padding: 10px 12px; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.8rem; line-height: 1.55; }
+  .ok { color: #4ade80; }
+  .bad { color: var(--warn); }
+</style>
+</head>
+<body>
+  <h1>Pixel Art Screen Transitions — 84-Tick Playground</h1>
+  <div class="sub">Exact 60 Hz timing (33 cover · 9 black · 33 uncover · 9 wait) &amp; live off-palette color counter</div>
+
+  <div class="stage">
+    <canvas id="cv" width="160" height="90"></canvas>
+    <div class="controls">
+      <label>Transition Style
+        <select id="style">
+          <option value="bayer_dither" selected>3. Bayer Dither (Default · Palette-Safe)</option>
+          <option value="fade">1. Fade (Blends off-palette)</option>
+          <option value="stepped_fade">2. Stepped Fade (4 steps)</option>
+          <option value="pixelate">4. Pixelate (Palette-Safe)</option>
+          <option value="iris">5. Iris (Player-Centered · Palette-Safe)</option>
+          <option value="diagonal_wipe">6. Diagonal Wipe (6px Stairs · Palette-Safe)</option>
+          <option value="diamonds">7. Diamonds (12px Tiles · Palette-Safe)</option>
+          <option value="shutters">8. Shutters (8px Bands · Palette-Safe)</option>
+        </select>
+      </label>
+      <label>Manual Progress Scrub (<span id="pVal">0.00</span>)
+        <input id="scrub" type="range" min="0" max="1" step="0.01" value="0" />
+      </label>
+      <div class="btn-row">
+        <button id="playBtn">Play 84-Tick Switch</button>
+        <button id="swapBtn" class="secondary">Toggle Room</button>
+      </div>
+      <div class="stats" id="stats"></div>
+    </div>
+  </div>
+
+<script>
+const W = 160, H = 90;
+const BAYER8 = [
+   0,32, 8,40, 2,34,10,42,
+  48,16,56,24,50,18,58,26,
+  12,44, 4,36,14,46, 6,38,
+  60,28,52,20,62,30,54,22,
+   3,35,11,43, 1,33, 9,41,
+  51,19,59,27,49,17,57,25,
+  15,47, 7,39,13,45, 5,37,
+  63,31,55,23,61,29,53,21
+];
+
+function buildRoom(isDungeon) {
+  const buf = new Uint8ClampedArray(W * H * 4);
+  const set = (x, y, r, g, b) => {
+    if (x < 0 || x >= W || y < 0 || y >= H) return;
+    const i = (y * W + x) * 4;
+    buf[i] = r; buf[i+1] = g; buf[i+2] = b; buf[i+3] = 255;
+  };
+  const rect = (x0, y0, rw, rh, r, g, b) => {
+    for (let y = y0; y < y0 + rh; y++)
+      for (let x = x0; x < x0 + rw; x++) set(x, y, r, g, b);
+  };
+  if (!isDungeon) {
+    rect(0, 0, W, H, 56, 114, 72);
+    rect(0, 0, W, 28, 88, 152, 204);
+    rect(0, 28, W, 10, 110, 102, 120);
+    rect(70, 18, 20, 20, 24, 20, 32);
+    rect(72, 38, 16, H - 38, 156, 134, 102);
+    for (let y = 38; y < H; y += 6)
+      for (let x = 0; x < W; x += 6)
+        if (((x + y) / 6) % 2 === 0 && (x < 72 || x >= 88)) rect(x, y, 3, 3, 44, 94, 60);
+    rect(76, 36, 8, 12, 224, 92, 76);
+    rect(77, 32, 6, 4, 244, 198, 152);
+  } else {
+    rect(0, 0, W, H, 32, 28, 46);
+    rect(0, 0, W, 24, 54, 48, 74);
+    for (let y = 24; y < H; y += 10) rect(0, y, W, 1, 22, 18, 34);
+    for (let x = 0; x < W; x += 12) rect(x, 24, 1, H - 24, 22, 18, 34);
+    rect(34, 10, 4, 8, 248, 182, 72);
+    rect(122, 10, 4, 8, 248, 182, 72);
+    rect(72, 44, 16, 10, 184, 124, 48);
+    rect(72, 48, 16, 2, 244, 212, 92);
+    rect(76, 68, 8, 12, 224, 92, 76);
+    rect(77, 64, 6, 4, 244, 198, 152);
+  }
+  return buf;
+}
+
+const roomA = buildRoom(false);
+const roomB = buildRoom(true);
+const paletteOf = (buf) => {
+  const s = new Set();
+  for (let i = 0; i < buf.length; i += 4) s.add((buf[i]<<16)|(buf[i+1]<<8)|buf[i+2]);
+  return s;
+};
+const palA = paletteOf(roomA), palB = paletteOf(roomB);
+
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+const styleEl = document.getElementById("style");
+const scrubEl = document.getElementById("scrub");
+const pValEl = document.getElementById("pVal");
+const statsEl = document.getElementById("stats");
+
+let inDungeon = false;
+let t = -1, progress = 0, reverse = false;
+
+function render() {
+  const src = inDungeon ? roomB : roomA;
+  const pal = inDungeon ? palB : palA;
+  const out = new Uint8ClampedArray(src.length);
+  const style = styleEl.value;
+  const center = inDungeon ? [0.5, 0.80] : [0.5, 0.44];
+  const cx = center[0] * W, cy = center[1] * H;
+  const rMax = Math.max(Math.hypot(cx, cy), Math.hypot(cx - W, cy), Math.hypot(cx, cy - H), Math.hypot(cx - W, cy - H));
+  const extra = new Set();
+
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 4;
+      let r = src[i], g = src[i+1], b = src[i+2];
+      if (progress > 0) {
+        if (style === "fade") {
+          const m = 1 - progress; r = Math.round(r*m); g = Math.round(g*m); b = Math.round(b*m);
+        } else if (style === "stepped_fade") {
+          const m = 1 - Math.floor(progress * 4) / 4; r = Math.round(r*m); g = Math.round(g*m); b = Math.round(b*m);
+        } else if (style === "bayer_dither") {
+          const bx = Math.floor(x / 2) % 8, by = Math.floor(y / 2) % 8;
+          if (progress > (BAYER8[by * 8 + bx] + 0.5) / 64) { r = g = b = 0; }
+        } else if (style === "pixelate") {
+          const k = Math.floor(progress * 6);
+          if (k >= 5) { r = g = b = 0; }
+          else {
+            const bs = Math.pow(2, k);
+            const sx = Math.min(Math.floor(x / bs) * bs + Math.floor(bs * 0.5), W - 1);
+            const sy = Math.min(Math.floor(y / bs) * bs + Math.floor(bs * 0.5), H - 1);
+            const si = (sy * W + sx) * 4;
+            r = src[si]; g = src[si+1]; b = src[si+2];
+          }
+        } else if (style === "iris") {
+          if (Math.hypot((x + 0.5) - cx, (y + 0.5) - cy) > (1 - progress) * rMax) { r = g = b = 0; }
+        } else if (style === "diagonal_wipe") {
+          const px = Math.floor(x / 6) * 6, py = Math.floor(y / 6) * 6;
+          const wv = (px + py + 6) / (W + H);
+          const cov = reverse ? (wv > 1 - progress) : (wv < progress);
+          if (cov) { r = g = b = 0; }
+        } else if (style === "diamonds") {
+          const tile = 12, px = x + 0.5, py = y + 0.5;
+          const cellX = Math.floor(px / tile), cellY = Math.floor(py / tile);
+          const fx = (px - cellX * tile) / tile - 0.5, fy = (py - cellY * tile) / tile - 0.5;
+          const delay = (cellX + cellY) / Math.max(Math.ceil(W/tile) + Math.ceil(H/tile) - 2, 1);
+          if (Math.abs(fx) + Math.abs(fy) < progress * 2 - delay) { r = g = b = 0; }
+        } else if (style === "shutters") {
+          if ((y % 8) < progress * 8) { r = g = b = 0; }
+        }
+      }
+      out[i] = r; out[i+1] = g; out[i+2] = b; out[i+3] = 255;
+      const key = (r<<16)|(g<<8)|b;
+      if (key !== 0 && !pal.has(key)) extra.add(key);
+    }
+  }
+  ctx.putImageData(new ImageData(out, W, H), 0, 0);
+  pValEl.textContent = progress.toFixed(2);
+  const phase = t < 0 ? "IDLE (Player active)" : t <= 33 ? "COVER" : t <= 42 ? "HOLD BLACK (Load)" : t <= 75 ? "UNCOVER" : "POST-WAIT (Paused)";
+  statsEl.innerHTML =
+    `Room: <b>${inDungeon ? "Dungeon" : "Courtyard"}</b><br>` +
+    `Tick: <b>${t < 0 ? "-" : t} / 84</b> · ${phase}<br>` +
+    `Progress: <b>${progress.toFixed(3)}</b> · Reverse: <b>${reverse}</b><br>` +
+    `Off-palette colors: <b class="${extra.size === 0 ? "ok" : "bad"}">${extra.size}</b>`;
+}
+
+let last = 0, acc = 0;
+function loop(ts) {
+  if (!last) last = ts;
+  acc += Math.min(ts - last, 100);
+  last = ts;
+  while (acc >= 1000 / 60) {
+    acc -= 1000 / 60;
+    if (t >= 0) {
+      t++;
+      const tIn = t - 42;
+      if (t <= 33) { progress = t / 33; reverse = false; }
+      else if (tIn <= 0) { progress = 1; reverse = false; if (t === 34) inDungeon = !inDungeon; }
+      else if (tIn <= 33) { progress = 1 - tIn / 33; reverse = true; }
+      else if (tIn === 42) { t = -1; progress = 0; reverse = false; }
+      scrubEl.value = progress;
+    }
+  }
+  render();
+  requestAnimationFrame(loop);
+}
+
+document.getElementById("playBtn").onclick = () => { if (t < 0) { t = 0; } };
+document.getElementById("swapBtn").onclick = () => { inDungeon = !inDungeon; };
+scrubEl.oninput = () => { t = -1; reverse = false; progress = parseFloat(scrubEl.value); };
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

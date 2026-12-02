@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="DeadZoneCamera" type="Camera2D"]
+process_callback = 0
+drag_horizontal_enabled = true
+drag_vertical_enabled = true
+drag_left_margin = 0.34375
+drag_top_margin = 0.28125
+drag_right_margin = 0.34375
+drag_bottom_margin = 0.28125

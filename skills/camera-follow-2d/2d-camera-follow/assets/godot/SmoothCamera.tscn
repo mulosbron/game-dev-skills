@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[node name="SmoothCamera" type="Camera2D"]
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 2.6

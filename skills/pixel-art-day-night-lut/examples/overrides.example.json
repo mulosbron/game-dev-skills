@@ -1,0 +1,51 @@
+{
+  "sky_by_row": {
+    "dusk": "#e8865a",
+    "blue_hour": "#304878",
+    "night": "#131c36",
+    "dawn": "#d9929c"
+  },
+  "water_colors": [
+    "#589fd6",
+    "#4484bc"
+  ],
+  "water_sky_mix": 0.4,
+  "overrides": {
+    "#78b8f0": {
+      "dusk": "#c46c64",
+      "blue_hour": "#263a66",
+      "night": "#0f172e",
+      "dawn": "#9e8ec2"
+    },
+    "#9cd0f8": {
+      "dusk": "#f09462",
+      "blue_hour": "#3b5688",
+      "night": "#192647",
+      "dawn": "#f2b89b"
+    },
+    "#7ab8f0": {
+      "dusk": "#c87066",
+      "blue_hour": "#8aa4d6",
+      "night": "#f0f4ff",
+      "dawn": "#a898c8"
+    },
+    "#78baf0": {
+      "dusk": "#d68072",
+      "blue_hour": "#b8ccf0",
+      "night": "#dce8ff",
+      "dawn": "#b8a8d4"
+    },
+    "#1c1e26": {
+      "dusk": "#d9964a",
+      "blue_hour": "#f2b857",
+      "night": "#ffcc60",
+      "dawn": "#785a48"
+    },
+    "#262934": {
+      "dusk": "#f0b45c",
+      "blue_hour": "#ffd070",
+      "night": "#ffe28a",
+      "dawn": "#967458"
+    }
+  }
+}

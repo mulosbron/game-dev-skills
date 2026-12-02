@@ -1,0 +1,20 @@
+{
+  "name": "disabled_all_zero",
+  "description": "Control preset with every effect disabled; a hit changes nothing except health.",
+  "stop_ticks": 0,
+  "stop_ticks_kill": 0,
+  "flash_ticks": 0,
+  "knock_px": 0.0,
+  "knock_ticks": 0,
+  "shake_px": 0.0,
+  "shake_ticks": 0,
+  "drops": 0,
+  "drops_kill": 0,
+  "spark_ticks": 0,
+  "spark_rays": [5, 9, 7, 3],
+  "trail_ticks": 0,
+  "trail_degrees": 0.0,
+  "number_ticks": 0,
+  "kill_slow": 1.0,
+  "kill_slow_ticks": 0
+}

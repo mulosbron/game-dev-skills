@@ -1,0 +1,80 @@
+{
+  "source": "https://www.spritecook.ai/blog/2d-pixel-art-snow-and-ice",
+  "baseline_resolution": { "width": 320, "height": 180, "area_px": 57600 },
+  "palettes": {
+    "snow": ["#546088", "#8090ba", "#b8c6e4", "#e2e9f7", "#f8faff"],
+    "ice": ["#426280", "#6890ac", "#92bace", "#bedce9", "#eaf6fb"],
+    "snowfall": {
+      "far": "#cdd6e8",
+      "mid": "#f0f4fc",
+      "near": "#ffffff"
+    }
+  },
+  "ground": {
+    "percentiles": { "lo": 5, "hi": 97 },
+    "seeds_per_57600px": {
+      "stage1_open": { "count": 55, "r_min": 0.7, "r_max": 2.6, "stretch_w": [0.55, 1.0], "stretch_h": [0.85, 1.25] },
+      "stage2_open": { "count": 90, "r_min": 0.8, "r_max": 2.8, "s1_growth": 1.8 },
+      "stage2_wood": { "count": 25, "r_min": 0.6, "r_max": 1.8 },
+      "stage3_wood": { "count": 70, "r_min": 1.0, "r_max": 3.2, "s1_growth": 2.6, "s2_growth": 1.9 }
+    },
+    "roughness": {
+      "ring_width_radius": 0.9,
+      "ring_chance_stage1": 0.38,
+      "ring_chance_other": 0.32,
+      "hole_chance_stage1_2": 0.22,
+      "hole_chance_stage3": 0.15,
+      "lone_specks_stage1": 0.004,
+      "lone_specks_stage2": 0.012
+    },
+    "target_shares_pct": [1.8, 7.2, 48.7, 39.1]
+  },
+  "caps": {
+    "percentiles": { "lo": 10, "hi": 95 },
+    "depths_rows": {
+      "big_tree": 4.5,
+      "thin_tree": 3.5,
+      "bush_or_rock": 3.0,
+      "grass": 2.0
+    },
+    "clump_rise_threshold_2rows": 28,
+    "min_brightness_range_pct": 0.10,
+    "rank_weights": { "depth": 0.35, "darkness": 0.25, "noise": 0.40 },
+    "stage_cutoffs_pct": [22, 58, 100]
+  },
+  "lighting": {
+    "sprite_cool_multiplier": 0.8,
+    "shadow_multiply_summer": [0.56, 0.62, 0.74],
+    "shadow_multiply_winter": [0.66, 0.74, 0.92],
+    "desaturate_weight": 0.35,
+    "cool_rgb_shift": [-0.12, -0.05, 0.10]
+  },
+  "ice": {
+    "glare_period_px": 46,
+    "crack_count": 5,
+    "crack_freeze_start": 0.8,
+    "drift_stage_cutoffs_pct": [15, 42, 68]
+  },
+  "snowfall": {
+    "rest_seconds": 0.55,
+    "vanish_probability": 0.3333,
+    "wind_drift_px_s": 4.0,
+    "sway_px": [1.5, 4.0],
+    "sway_hz": [0.3, 0.7],
+    "cycle_x_shift_px": 37,
+    "layers": [
+      { "name": "far", "count": 150, "speed_px_s": 24, "size_px": 1, "stop_s": 14.5 },
+      { "name": "mid", "count": 105, "speed_px_s": 34, "size_px": 1, "stop_s": 15.5 },
+      { "name": "near", "count": 40, "speed_px_s": 48, "size_px": 2, "stop_s": 16.2 }
+    ]
+  },
+  "reference_timings_s": {
+    "foliage_stages": [4.7, 9.2, 11.6],
+    "ground_stages": [5.6, 7.9, 10.6, 13.6],
+    "ice_snow_stages": [11.6, 13.1, 14.4],
+    "winter_light_keys_s": [4.3, 5.6, 7.9, 10.6, 13.6, 15.1],
+    "winter_light_values": [0.0, 0.12, 0.38, 0.62, 0.86, 1.0],
+    "freeze_start_s": 6.5,
+    "freeze_end_s": 15.0
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "toolset": "pixel-art-pond-water",
+  "tools": [
+    {
+      "name": "bake_pond_maps",
+      "description": "Bake load-time spatial maps (depth, far-shore row offset, smoothed lap distance, along angle, shallow/contact/near_solid/damp flags) from a pond water mask PNG for Godot 4, Unity URP 2D, or CPU renderers.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "water_mask": { "type": "string", "description": "Path to binary water mask PNG (white = water, black = land/holes)." },
+          "lily_mask": { "type": "string", "description": "Optional path to binary lily pad mask PNG." },
+          "out_dir": { "type": "string", "description": "Output directory for baked PNGs, NPZ, and metadata.json." }
+        },
+        "required": ["water_mask", "out_dir"]
+      },
+      "cli_command": "python3 scripts/bake_pond_maps.py --water-mask {water_mask} --out-dir {out_dir}"
+    },
+    {
+      "name": "compute_dark_cut",
+      "description": "Compute the 15th-percentile luminance dark_cut threshold across a set of tree and bush RGBA sprites for 3-tone water reflections.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "inputs": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of PNG sprite paths or directories containing tree/bush PNGs."
+          },
+          "percentile": { "type": "number", "default": 15.0, "description": "Percentile threshold for darkest pixels (default 15.0)." }
+        },
+        "required": ["inputs"]
+      },
+      "cli_command": "python3 scripts/compute_dark_cut.py {inputs} --percentile {percentile}"
+    },
+    {
+      "name": "render_pond_demo",
+      "description": "Generate a synthetic 320x180 pixel-art pond scene and render a seamless 5-second animated GIF plus a 6-panel layer progression breakdown PNG.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "out_dir": { "type": "string", "description": "Directory to save demo_pond_animated.gif and demo_layers_breakdown.png." },
+          "fps": { "type": "integer", "default": 12, "description": "Animation frame rate." },
+          "scale": { "type": "integer", "default": 2, "description": "Nearest-neighbor integer upscale factor." }
+        },
+        "required": ["out_dir"]
+      },
+      "cli_command": "python3 scripts/generate_demo_scene.py --out-dir {out_dir} --fps {fps} --scale {scale}"
+    },
+    {
+      "name": "audit_pond_water",
+      "description": "Run automated QA checks on the 6-layer pond water renderer: palette purity, seamless 5 s loop parity, flat baseline, reflection wobble bounds, damp ground isolation, and glint concurrency.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "strict": { "type": "boolean", "default": true, "description": "Fail with non-zero exit code if any check fails." }
+        }
+      },
+      "cli_command": "python3 scripts/audit_pond_frames.py --strict"
+    }
+  ]
+}
