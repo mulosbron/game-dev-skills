@@ -6,11 +6,11 @@ All default numbers are calibrated for a **20 x 36 px** character. Scale spatial
 
 | Look | Mechanism | New Colors | Best For | Key Defaults (20x36 px) |
 | --- | --- | --- | --- | --- |
-| **Fade** | Alpha lerp | Many (3,000+ in test) | Soft-edged / non-strict pixel art | `fade_to = 0.4` |
-| **Dither** | Bayer 4x4 `discard` window | 0 | Strict pixel art, full player clarity | `clear_radius = 18`, `soft = 16`, `keep = 0.0` |
-| **Dithered Fade** | Bayer 4x4 `discard` with floor | 0 | Strict pixel art, keeps tree mesh visible | `clear_radius = 18`, `soft = 16`, `keep = 0.375` (6/16) |
-| **Cutout** | Hard-edge `discard` circle | 0 | Seeing enemies/loot near player under cover | `hole_radius = 22`, `soft = 0`, `keep = 0.0` |
-| **Silhouette** | Clipped flat-color copy | 1 | Large structures (buildings, roofs) | Light `(118, 214, 255)` or Dark `(38, 42, 58)` |
+| **Fade** | Alpha lerp | Many (3,000+ in test) | Expressing **"hiding / physically behind"** cover (trees, foliage, pillars); soft-edged / non-strict pixel art | `fade_to = 0.4` |
+| **Dither** | Bayer 4x4 `discard` window | 0 | Expressing **"inside fog, mist, or a smoke screen"**; strict pixel art with full player clarity | `clear_radius = 18`, `soft = 16`, `keep = 0.0` |
+| **Dithered Fade** | Bayer 4x4 `discard` with floor | 0 | Strict pixel art hiding/canopy/haze where the occluder mesh stays partially visible | `clear_radius = 18`, `soft = 16`, `keep = 0.375` (6/16) |
+| **Cutout** | Hard-edge `discard` circle | 0 | **Darkness states (caves, tunnels)**, lantern/magic vision pockets, and revealing enemies/loot near player under cover | `hole_radius = 22`, `soft = 0`, `keep = 0.0` |
+| **Silhouette** | Clipped flat-color copy | 1 | **Detecting targets behind solid walls via an ability or optical/sensor device**, stealth, and large structures (buildings, roofs) | Light `(118, 214, 255)` or Dark `(38, 42, 58)` |
 | **Outline** | Clipped 1 px 4-neighbor edge | 1 | Minimal occlusion of art, crisp pose read | Near-white `(250, 250, 240)`, 1 px wide |
 | **None** | No effect | 0 | Small trees, intentional stealth/hiding | N/A |
 

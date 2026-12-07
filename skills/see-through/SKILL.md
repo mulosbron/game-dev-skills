@@ -1,6 +1,6 @@
 ---
 name: see-through
-description: "Keeps 2D characters visible behind trees, fog, miasma, walls, and roofs using six context-routed looks: Fade, 4x4 Bayer Dither, Dithered Fade (keep 6/16), Hard Cutout, Clipped Flat Silhouette (with Stealth Alarm-Red state), and 1 px Clipped Outline. Use whenever the player disappears under a canopy or behind a building, or when asked for see-through, dither window, cutout, or x-ray sprite occlusion in Godot 4, Unity, or Web/Canvas/Phaser (`tools/see_through.py`)."
+description: "Keeps 2D characters visible behind trees, cover, fog, smoke screens, cave/tunnel darkness, walls, and roofs using six context-routed looks: Fade (hiding/behind), 4x4 Bayer Dither (fog/smoke), Dithered Fade (keep 6/16), Hard Cutout (cave/tunnel darkness & lantern clear zone), Clipped Flat Silhouette (ability/optical sensor wall detection + Stealth Alarm-Red state), and 1 px Clipped Outline. Use whenever the player disappears under a canopy, in smoke/darkness, or behind a building, or when asked for see-through, dither window, cutout, or x-ray sprite occlusion in Godot 4, Unity, or Web/Canvas/Phaser (`tools/see_through.py`)."
 ---
 
 # 2D See-Through Occlusion (`see-through`)
@@ -11,14 +11,14 @@ Keeps the player (or active target) visible when walking behind occluders in 2D 
 
 ## 1. Scenario Routing Matrix (A / B / C / D)
 
-Choose the look by gameplay context (or ask the user if unspecified):
+Choose the look by gameplay context and **what the visual should communicate to the player** (or ask the user if unspecified):
 
-| Context | Mode | Look & Why |
+| Context | Mode | Visual Signal & Look |
 |---|---|---|
-| **A — Single isolated tree / simple obstacle** | `FADE` | Lowers object opacity (`fade_to = 0.4`). Simplest 1-line look; only mode that alpha-blends colors. |
-| **B — Fog, mist, or dense canopy zone** | `DITHER` | 4×4 Bayer ordered pixel drop (`clear_radius = 18`, `soft = 16`). Soft retro transition with **0 new off-palette colors**. |
-| **C — Magic sphere, lantern, energy/miasma zone** | `CUTOUT` | Hard circular hole (`hole_radius = 22`, `soft = 0`). Reveals player **plus nearby enemies/loot** inside the clear zone. |
-| **D — Stealth / walls / buildings** | `SILHOUETTE` | Leaves occluder intact and draws a clipped flat-color silhouette on top (`(118, 214, 255)` calm $\rightarrow$ **`(239, 68, 68)` alarm red** when `alert_ratio >= alert_threshold`). |
+| **A — Hiding / physically behind cover (isolated tree, foliage, pillar)** | `FADE` | **Reads as "hiding / behind something."** Lowers object opacity (`fade_to = 0.4`) so foreground depth still feels natural. Simplest 1-line look; only mode that alpha-blends colors (use `DITHERED_FADE` with `keep = 0.375` for strict pixel-art palettes). |
+| **B — Inside fog, mist, smoke screen, or dense canopy zone** | `DITHER` | **Reads as "inside fog or a smoke screen."** 4×4 Bayer ordered pixel drop (`clear_radius = 18`, `soft = 16`). Particulate stipple transition with **0 new off-palette colors**. |
+| **C — Cave / tunnel darkness, lantern, magic sphere, or energy/miasma zone** | `CUTOUT` | **Reads as "carving vision through darkness (caves/tunnels)."** Hard circular hole (`hole_radius = 22`, `soft = 0`). Reveals player **plus nearby enemies/loot** inside the clear pocket. |
+| **D — Ability / optical-device detection behind solid walls, stealth, buildings** | `SILHOUETTE` | **Reads as "sensing a target behind a wall via ability or optical/radar gear."** Leaves the occluder completely solid and draws a clipped flat-color silhouette on top (`(118, 214, 255)` calm $\rightarrow$ **`(239, 68, 68)` alarm red** when `alert_ratio >= alert_threshold`). |
 
 ---
 

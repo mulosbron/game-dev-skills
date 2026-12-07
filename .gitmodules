@@ -58,3 +58,15 @@
 [submodule "libraries/com.github.gameautoresearch.gameautoresearch"]
 	path = libraries/com.github.gameautoresearch.gameautoresearch
 	url = https://github.com/gameautoresearch/gameautoresearch.github.io.git
+[submodule "libraries/com.github.augusto-scarvalho.claude-pxl"]
+	path = libraries/com.github.augusto-scarvalho.claude-pxl
+	url = https://github.com/augusto-scarvalho/claude-pxl.git
+[submodule "libraries/com.github.jaisurya-dev-art.rigby2d"]
+	path = libraries/com.github.jaisurya-dev-art.rigby2d
+	url = https://github.com/jaisurya-dev-art/rigby2d.git
+[submodule "libraries/com.github.jbunke.tdsm"]
+	path = libraries/com.github.jbunke.tdsm
+	url = https://github.com/jbunke/tdsm.git
+[submodule "libraries/com.github.leigest519.opengame"]
+	path = libraries/com.github.leigest519.opengame
+	url = https://github.com/leigest519/OpenGame.git

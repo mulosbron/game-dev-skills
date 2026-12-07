@@ -10,6 +10,7 @@ children:
   - agents/03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md
   - agents/05-web-multiplayer-qa/level-qa-playtest-specialist.md
 skills:
+  - opengame
   - web-2d-games
   - colyseus
   - three-quarks

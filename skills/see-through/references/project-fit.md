@@ -24,12 +24,12 @@ Read the scene before adding files. The wrong default is a second component that
 
 ## Asking for the look
 
-One question, the six names, and the note that each sprite can differ:
+One question, the six names (with their visual storytelling fit), and the note that each sprite can differ:
 
-> fade (40% opacity, blends), dither (hard hole that feathers with a Bayer pattern), dithered fade (same window, 6 of 16 pixels stay), cutout (hard hole, 22 px), silhouette (flat color on top of the scenery), outline (1 px edge). Which ones, and on which objects?
+> fade (40% opacity, blends — feels most natural for hiding/being behind cover), dither (hard hole that feathers with a Bayer pattern — fits fog/smoke screens), dithered fade (same window, 6 of 16 pixels stay — pixel-art-safe behind-cover look), cutout (hard hole, 22 px — fits cave/tunnel darkness & lantern clear zones), silhouette (flat color on top of the scenery — fits detecting a target behind a wall via an ability or optical/sensor device), outline (1 px edge). Which ones, and on which objects?
 
 If they already named one, use it. Do not ask again.
 
 ## Per-object looks
 
-The same script, a different `mode` / `keep` on each sprite. A large canopy can be dithered fade while a sign is a silhouette. That is the intended setup, not a special case.
+The same script, a different `mode` / `keep` on each sprite. For example: fade or dithered fade for trees/cover the player hides behind, dither for fog/smoke zones, cutout for cave/tunnel darkness, and silhouette for solid walls when an ability or optical sensor tracks targets behind them. That is the intended setup, not a special case.

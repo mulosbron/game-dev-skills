@@ -1,6 +1,6 @@
 # Agent Game Forge & PlayForge (`game-dev-skills`) — Master Summary & Agent Tree Router
 
-Unified game development hub combining **PlayForge**, **Agent Game Forge (`GameMaker`)**, and curated multi-engine skills (**99 top-level skills**, **94 `blender-skills` sub-skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` sub-skills**, **29 Reverse-DNS libraries**, **5 commercial-cleared asset collections**, **41 Python CLI tools**, and **18 hierarchical agent specs** in [`agents/`](agents/README.md)).
+Unified game development hub combining **PlayForge**, **Agent Game Forge (`GameMaker`)**, and curated multi-engine skills (**100 top-level skills**, **94 `blender-skills` sub-skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` sub-skills**, **30 Reverse-DNS libraries**, **5 commercial-cleared asset collections**, **41 Python CLI tools**, and **18 hierarchical agent specs** in [`agents/`](agents/README.md)).
 
 > **Anti-Chaos Rule:** Never load unrelated 2D, 2.5D, and 3D skills at once. Classify the request (`Mode A / B / C`), detect the engine and perspective, and **route directly into the matching specialist in [`agents/`](agents/README.md)** for full step-by-step pipelines and CLI chains.
 
@@ -26,12 +26,12 @@ game-dev-skills/
 │   └── 05-web-multiplayer-qa/ # web-multiplayer-specialist.md · level-qa-playtest-specialist.md
 ├── assets/                    # Commercial-cleared datasets (Pixel Atlas 1.4M, Sand3D 100k+, ABO 7,953, ThreeJS 1,041, LPC)
 ├── catalogs/                  # Offline JSON indexes (zero-token asset lookup)
-├── libraries/                 # 29 Reverse-DNS external repos/packages
+├── libraries/                 # 30 Reverse-DNS external repos/packages
 ├── tools/                     # 41 Python CLI pipelines (see Branch Index below)
 ├── exports/                   # Generated strips, normal maps, GLBs, heatmaps & shaders
 ├── docs/                      # Master guides (incl. godot-pixel-texture-guide.md)
 ├── projects/                  # Local game projects (gitignored; never pushed)
-└── skills/                    # 99 standardized skills + blender-skills, awesome-gamedev & claude-code-game-studios routers
+└── skills/                    # 100 standardized skills + blender-skills, awesome-gamedev & claude-code-game-studios routers
 ```
 
 ---
@@ -94,17 +94,17 @@ Full details, multi-step task chains, and exact PowerShell commands live inside 
 | **3D Models, Catalogs, Blender, PBR & GLBs** | [`agents/04-3d-worlds-pipeline/3d-model-material-forge.md`](agents/04-3d-worlds-pipeline/3d-model-material-forge.md) | `blender-skills` (94 Blender MCP sub-skills), `freemocap`, `polyspoon` (`polyspoon_tool.py`), `blender-kiln` (`blender_kiln.py`), `mcp-for-blender`, `glb-forge` (`glb_forge.py`), `material-maker`, `triposr`, `mesh-splatting`, `sand3d-to-roblox` (`sand3d_manager.py`, `sand3d_builder.py`), `unirig` (`unirig_tool.py`), `abo_manager.py`, `threejsassets_manager.py` |
 | **3D Worlds, Physics, AI & C++17 Engines** | [`agents/04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md`](agents/04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md) | Godot 3D (`godot`, `godot-jolt`, `godot-voxel`, `terrain3d`, `phantom-camera`, `limboai`) & C++17 (`the-forge`, `jolt-physics`, `ozz-animation`, `recastnavigation`, `effekseer`) |
 | **Mixed-Source 3D Unification (6-Stage)** | [`agents/04-3d-worlds-pipeline/asset-harmonizer-specialist.md`](agents/04-3d-worlds-pipeline/asset-harmonizer-specialist.md) | `asset-harmonizer` (`asset_harmonizer.py`), `glb-forge`, `blender-kiln`, `material-maker`, `image-to-pixel` |
-| **Web 2D/3D, 67js, Colyseus & Yuka AI** | [`agents/05-web-multiplayer-qa/web-multiplayer-specialist.md`](agents/05-web-multiplayer-qa/web-multiplayer-specialist.md) | `web-2d-games`, `colyseus`, `three-quarks`, `yuka`, `build-67js-scene`, `render-67js-media`, `awesome-gamedev` (`micro_engine.py`, `glb_forge.py`) |
+| **Web 2D/3D, 67js, Colyseus & Yuka AI** | [`agents/05-web-multiplayer-qa/web-multiplayer-specialist.md`](agents/05-web-multiplayer-qa/web-multiplayer-specialist.md) | `opengame`, `web-2d-games`, `colyseus`, `three-quarks`, `yuka`, `build-67js-scene`, `render-67js-media`, `awesome-gamedev` (`micro_engine.py`, `glb_forge.py`) |
 | **Level BFS, Balance Tuning, Voxl 60FPS QA & Release** | [`agents/05-web-multiplayer-qa/level-qa-playtest-specialist.md`](agents/05-web-multiplayer-qa/level-qa-playtest-specialist.md) | `level-pipeline` (`level_pipeline.py`), `playtest`, `iterative-balance-tuning`, `voxl` (`voxl_client.py`), `pixel-perfect`, `godot-pixel-pipeline`, `godot-mcp`, `sustainable-indie-dev`, `claude-code-game-studios` |
 
 ---
 
-## 5. Quick Skill Index (`skills/<name>/SKILL.md` — 99 Skills)
+## 5. Quick Skill Index (`skills/<name>/SKILL.md` — 100 Skills)
 
 - **Design, Balance, Routers & Production (19):** `awesome-gamedev` · `claude-code-game-studios` · `fantasy-first-design` · `game-engineering` · `game-feel` · `game-health-bar` · `hit-feedback` · `iterative-balance-tuning` · `new-game-developer` · `platformer-forgiveness` · `platformer-jump-feel` · `camera-follow-2d` · `crafting-systems` · `playtest` · `skill-to-script` · `sustainable-indie-dev` · `web-2d-games` · `level-pipeline` · `gamedev-vfx-rig-mcp`
 - **Godot 4 Ecosystem (10):** `godot` · `godot-fake-3d-character` · `godot-jolt` · `godot-voxel` · `terrain3d` · `limboai` · `phantom-camera` · `dialogic` · `godot-mcp` · `godot-pixel-pipeline`
 - **C++ Rendering, Physics, Anim, Nav & VFX (5):** `the-forge` · `jolt-physics` · `ozz-animation` · `recastnavigation` · `effekseer`
-- **Web 3D, Multiplayer & JS AI (5):** `colyseus` · `three-quarks` · `yuka` · `build-67js-scene` · `render-67js-media`
+- **Web 3D, Multiplayer & JS AI (6):** `opengame` · `colyseus` · `three-quarks` · `yuka` · `build-67js-scene` · `render-67js-media`
 - **2D Art, Isometric, Cleanup, Maps, VFX & QA (34):** `claude-pxl` · `rigby2d` · `tdsm` · `generate2dmedia` · `generate2dsprite` · `generate2dmap` · `wang-tiles` · `water-shorelines` · `see-through` · `atmospheric-perspective` · `shadowcasting` · `sprite-stacking` · `pixel-perfect` · `loot-window` · `video2dsprite` · `sprite-gen` · `codeart2d` · `backgroundremover` · `xprite-pixelate` · `pixel-snapper` · `spritefusion-pixel-snapper` · `spritefusion-sprite-normals` · `image-to-pixel` · `flat2iso` · `pixelorama` · `ldtk` · `lpc-character-generator` · `creature-gen` · `pixelfx` · `vfx-forge` · `pixel-composer` · `pixel-art-atlas` · `pixel-asset-manager` · `voxl`
 - **3D Models, Blender, PBR & Harmonization (11):** `blender-skills` · `blender-kiln` · `mcp-for-blender` · `glb-forge` · `asset-harmonizer` · `polyspoon` · `material-maker` · `mesh-splatting` · `triposr` · `sand3d-to-roblox` · `unirig`
 - **Environment FX, Feel, Transitions, Capture & Game AI (15):** `trail-texture-2d` · `interactive-tall-grass` · `pixel-art-wind-trees` · `pixel-art-pond-water` · `pixel-art-snow-and-ice` · `pixel-art-day-night-lut` · `boids-flocking` · `invincibility-frames-2d` · `pixel-art-screen-transitions` · `pixel-potion-liquid-slosh` · `crt-shader` · `sprite-scene-extractor` · `freemocap` · `game-ai-adversarial-search` · `game-autoresearch`

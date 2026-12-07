@@ -1,6 +1,6 @@
 # Hierarchical Agent Tree & Orchestration Index (`agents/`)
 
-Welcome to the **`game-dev-skills` Agent Tree**. Because this hub spans **2D, 2.5D (Isometric / Fake-3D / Sprite-Stacking / HD-2D / Retro FPS), and 3D** across **99 top-level skills**, **94 `blender-skills` sub-skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` subskills**, **29 Reverse-DNS libraries**, **5 asset collections**, and **41 Python CLI tools**, agents never load everything blindly.
+Welcome to the **`game-dev-skills` Agent Tree**. Because this hub spans **2D, 2.5D (Isometric / Fake-3D / Sprite-Stacking / HD-2D / Retro FPS), and 3D** across **100 top-level skills**, **94 `blender-skills` sub-skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` subskills**, **30 Reverse-DNS libraries**, **5 asset collections**, and **41 Python CLI tools**, agents never load everything blindly.
 
 Instead, every task enters at the root (`AGENTS.md` -> `agents/`) through either one of the **5 Root Cross-Tool Pipeline Agents** or the **Hierarchical Game-Domain Tree**:
 
@@ -94,9 +94,9 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 
 ---
 
-## Complete Coverage Ledger (99 Top-Level Skills & 41 Python CLI Tools)
+## Complete Coverage Ledger (100 Top-Level Skills & 41 Python CLI Tools)
 
-### All 99 Top-Level Skills (`skills/*/SKILL.md`)
+### All 100 Top-Level Skills (`skills/*/SKILL.md`)
 
 | Skill | Primary Owning Agent | Secondary / Cross-Branch Agent |
 |---|---|---|
@@ -152,6 +152,7 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `mcp-for-blender` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | — |
 | `mesh-splatting` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | — |
 | `new-game-developer` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | — |
+| `opengame` | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) | [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
 | `ozz-animation` | [`04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md`](04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md) | — |
 | `phantom-camera` | [`04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md`](04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md) | [`02-25d-isometric/25d-fake3d-hd2d-specialist.md`](02-25d-isometric/25d-fake3d-hd2d-specialist.md) |
 | `pixel-art-atlas` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) | — |

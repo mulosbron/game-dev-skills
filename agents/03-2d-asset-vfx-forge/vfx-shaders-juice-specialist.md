@@ -12,6 +12,7 @@ skills:
   - pixelfx
   - hit-feedback
   - game-feel
+  - game-health-bar
   - effekseer
   - three-quarks
   - pixel-composer

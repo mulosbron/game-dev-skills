@@ -19,6 +19,9 @@ skills:
   - video2dsprite
   - sprite-gen
   - codeart2d
+  - claude-pxl
+  - rigby2d
+  - tdsm
 cli_tools:
   - tools/asset_search.py
   - tools/pixel_atlas_manager.py
@@ -42,6 +45,9 @@ You produce **all raw and modular 2D characters, monsters, pets, NPCs, props, an
 | **9-Family Procedural Monsters** | `skills/creature-gen/SKILL.md` | `tools/creature_gen.py` | Zero-image MIT `_stripN.png` + `--normal-map` |
 | **AI Media & Sprite Generators** | `skills/generate2dmedia/SKILL.md`, `skills/generate2dsprite/SKILL.md`, `skills/video2dsprite/SKILL.md`, `skills/sprite-gen/SKILL.md`, `skills/generate2dmap/SKILL.md` | `tools/sprite_slicer.py` | Master stills → motion clips → sliced strips |
 | **Code-Drawn PixelSpec / SVG** | `skills/codeart2d/SKILL.md` | Explicit code fallback | Deterministic PixelSpec/SVG runtime sprites |
+| **Pixel-Art JS DSL (`pxl`)** | `skills/claude-pxl/SKILL.md` | `node libraries/com.github.augusto-scarvalho.claude-pxl/bin/pxl.js` | Zero-install `.px.js` sprites, HD-2D scenes, `rig3d`, GIFs & sheets (MIT) |
+| **2D Skeletal Rigging & MCP** | `skills/rigby2d/SKILL.md` | `node libraries/com.github.jaisurya-dev-art.rigby2d/bin/rigby.js` | AutoRig PSD/SVG/Aseprite, 2.5D deformers, `.skel`/`.json`/sheets + 9 runtimes (MIT/Apache-2.0) |
+| **Top-Down Sprite Maker (TDSM)** | `skills/tdsm/SKILL.md` | `libraries/com.github.jbunke.tdsm/` (desktop GUI + ZIP styles) | Lockable-layer randomized PNG sheets + reloadable JSON / Stipple Effect (EULA) |
 | sprite-scene-extractor | `skills/sprite-scene-extractor/SKILL.md` | Extract props/sprites from AI scene images: prompt architect, sheet processor, cleanup inspector |
 
 > **Strict Boundary:** Never create project-specific character/enemy/pet generator scripts in `tools/`; place any game-specific batch scripts inside `projects/<project_name>/`.

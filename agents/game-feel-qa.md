@@ -11,6 +11,7 @@ children:
   - agents/05-web-multiplayer-qa/level-qa-playtest-specialist.md
 skills:
   - game-feel
+  - game-health-bar
   - hit-feedback
   - platformer-forgiveness
   - platformer-jump-feel

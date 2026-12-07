@@ -11,6 +11,7 @@ children:
   - agents/04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md
 skills:
   - polyspoon
+  - blender-skills
   - blender-kiln
   - mcp-for-blender
   - glb-forge
