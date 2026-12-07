@@ -1,6 +1,6 @@
 # PlayForge & Agent Game Forge (`game-dev-skills`)
 
-Unified game development workspace, asset/library forge, CLI toolkit, hierarchical agent tree, and skill collection (**92 top-level skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` studio sub-skills**, **24 Reverse-DNS libraries**, **5 commercial-cleared asset collections**, **35 Python CLI tools**, and **18 agent specs** in `agents/`). Compatible with Antigravity, Claude Code, Codex, Gemini CLI, Cursor, and Windsurf.
+Unified game development workspace, asset/library forge, CLI toolkit, hierarchical agent tree, and skill collection (**99 top-level skills**, **94 `blender-skills` sub-skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` studio sub-skills**, **29 Reverse-DNS libraries**, **5 commercial-cleared asset collections**, **41 Python CLI tools**, and **18 agent specs** in `agents/`). Compatible with Antigravity, Claude Code, Codex, Gemini CLI, Cursor, and Windsurf.
 
 ## Directory Layout
 
@@ -22,13 +22,13 @@ game-dev-skills/
 │   ├── com.amazon.berkeley.abo/                     # 7,953 .glb + convex hulls (CC-BY-4.0)
 │   ├── com.threejsassets/                           # 1,041 web-ready low-poly .glb
 │   └── org.opengameart.lpc/                         # Liberated Pixel Cup ledger
-├── libraries/                 # 24 Reverse-DNS external repos/packages
+├── libraries/                 # 29 Reverse-DNS external repos/packages
 ├── catalogs/                  # 8 offline JSON indexes (`assets_index.json`, `lpc_catalog.json`, `abo_catalog.json`, `pixelfx_catalog.json`, `pixel_art_atlas_index.json`, `polyspoon_catalog.json`, `sand3d_index.json`, `threejsassets_catalog.json`)
-├── tools/                     # 35 Python asset, 3D, VFX, level & audio CLIs
+├── tools/                     # 41 Python asset, 3D, VFX, level, RL & audio CLIs
 ├── exports/                   # Generated strips, normal maps, GLBs, levels & shaders
 ├── docs/                      # Reference guides (`godot-pixel-texture-guide.md`)
 ├── projects/                  # Local game projects (gitignored; never pushed)
-└── skills/                    # 92 top-level skill directories (indexed in AGENTS.md & agents/README.md)
+└── skills/                    # 99 top-level skill directories (indexed in AGENTS.md & agents/README.md)
 ```
 
 ## Step-by-Step User & Plugin Guide
@@ -38,9 +38,9 @@ All four major agent ecosystems are pre-configured at the root of `game-dev-skil
 
 | Client | Config File | How to Use |
 |---|---|---|
-| **Antigravity IDE / CLI** | `plugin.json` + `.agents/skills.json` | Installed under `~/.agents/game-dev-skills/` or opened as a workspace — `.agents/skills.json` auto-discovers all 92 skills in `skills/`; reference `@game-dev-skills`. |
+| **Antigravity IDE / CLI** | `plugin.json` + `.agents/skills.json` | Installed under `~/.agents/game-dev-skills/` or opened as a workspace — `.agents/skills.json` auto-discovers all 97 skills in `skills/`; reference `@game-dev-skills`. |
 | **Claude Code** | `.claude-plugin/plugin.json` + `CLAUDE.md` | Install/load plugin directory (`claude --plugin-dir ~/.agents/game-dev-skills` or copy into project). `CLAUDE.md` imports `@AGENTS.md` and `.claude-plugin/plugin.json` exposes `./skills/` and `./agents/`. |
-| **Codex** | `.codex-plugin/plugin.json` (`"skills": "./skills/"`, `"agents": "./agents/"`) | Register plugin/workspace directory so Codex indexes all 92 skills in `./skills/`, 18 agents in `./agents/`, plus `./AGENTS.md`. |
+| **Codex** | `.codex-plugin/plugin.json` (`"skills": "./skills/"`, `"agents": "./agents/"`) | Register plugin/workspace directory so Codex indexes all 97 skills in `./skills/`, 18 agents in `./agents/`, plus `./AGENTS.md`. |
 | **Gemini CLI** | `gemini-extension.json` (`"contextFileName": "AGENTS.md"`) | Link or install as an extension (`gemini extensions link ~/.agents/game-dev-skills`). |
 | **Cursor / Windsurf** | `AGENTS.md` | Add `@AGENTS.md` or copy `AGENTS.md` + needed `skills/` into your project root. |
 
@@ -61,13 +61,13 @@ All four major agent ecosystems are pre-configured at the root of `game-dev-skil
 
 ## Skill Highlights by Domain
 
-- **Design, Balance, Loops, Production & Multi-Engine Routing (17):** `game-feel`, `hit-feedback`, `iterative-balance-tuning`, `platformer-forgiveness`, `platformer-jump-feel`, `camera-follow-2d`, `game-engineering`, `crafting-systems`, `fantasy-first-design`, `new-game-developer`, `playtest`, `skill-to-script`, `sustainable-indie-dev`, `web-2d-games`, `level-pipeline`, `claude-code-game-studios` (78 studio subskills, 49 agents, QA gates), and `awesome-gamedev` (`router/SKILL.md` dispatching 79 engine/genre/publishing sub-skills).
-- **Environment FX, Feel, Transitions, Capture & Game AI (14):** `trail-texture-2d`, `interactive-tall-grass`, `pixel-art-wind-trees`, `pixel-art-pond-water`, `pixel-art-snow-and-ice`, `pixel-art-day-night-lut`, `boids-flocking`, `invincibility-frames-2d`, `pixel-art-screen-transitions`, `pixel-potion-liquid-slosh`, `crt-shader`, `sprite-scene-extractor`, `freemocap`, `game-ai-adversarial-search`. Merged skillsets also extend `camera-follow-2d`, `hit-feedback`, `see-through`, `pixel-perfect`, `platformer-forgiveness` and `godot-pixel-pipeline` with sub-skills, Godot 4 / Unity / Web scripts and verifier tools.
+- **Design, Balance, Loops, Production & Multi-Engine Routing (18):** `game-feel`, `game-health-bar`, `hit-feedback`, `iterative-balance-tuning`, `platformer-forgiveness`, `platformer-jump-feel`, `camera-follow-2d`, `game-engineering`, `crafting-systems`, `fantasy-first-design`, `new-game-developer`, `playtest`, `skill-to-script`, `sustainable-indie-dev`, `web-2d-games`, `level-pipeline`, `claude-code-game-studios` (78 studio subskills, 49 agents, QA gates), and `awesome-gamedev` (`router/SKILL.md` dispatching 79 engine/genre/publishing sub-skills).
+- **Environment FX, Feel, Transitions, Capture & Game AI (15):** `trail-texture-2d`, `interactive-tall-grass`, `pixel-art-wind-trees`, `pixel-art-pond-water`, `pixel-art-snow-and-ice`, `pixel-art-day-night-lut`, `boids-flocking`, `invincibility-frames-2d`, `pixel-art-screen-transitions`, `pixel-potion-liquid-slosh`, `crt-shader`, `sprite-scene-extractor`, `freemocap`, `game-ai-adversarial-search`, `game-autoresearch`. Merged skillsets also extend `camera-follow-2d`, `hit-feedback`, `see-through`, `pixel-perfect`, `platformer-forgiveness` and `godot-pixel-pipeline` with sub-skills, Godot 4 / Unity / Web scripts and verifier tools.
 - **Godot 4 Ecosystem (10):** `godot`, `godot-fake-3d-character`, `godot-jolt`, `godot-voxel`, `terrain3d`, `limboai`, `phantom-camera`, `dialogic`, `godot-mcp`, `godot-pixel-pipeline`.
 - **C++ Rendering, Physics, Animation, Navigation & VFX (5):** `the-forge`, `jolt-physics`, `ozz-animation`, `recastnavigation`, `effekseer`.
 - **Multiplayer, Web 3D & JS Game AI (5):** `colyseus` (v0.18 + `references/`), `three-quarks`, `yuka`, `build-67js-scene`, `render-67js-media`.
-- **2D Pixel Art, AI Sprites, VFX, Maps & Testing (29):** `generate2dmedia`, `generate2dsprite`, `generate2dmap`, `wang-tiles`, `water-shorelines`, `see-through`, `atmospheric-perspective`, `shadowcasting`, `sprite-stacking`, `pixel-perfect`, `loot-window`, `video2dsprite`, `sprite-gen`, `codeart2d`, `backgroundremover`, `pixel-snapper`, `spritefusion-pixel-snapper`, `spritefusion-sprite-normals`, `image-to-pixel`, `flat2iso`, `pixelorama`, `ldtk`, `lpc-character-generator`, `creature-gen`, `pixelfx`, `vfx-forge`, `pixel-art-atlas`, `pixel-asset-manager`, `voxl`.
-- **3D Authoring, Reconstruction, Blender MCP & PBR Materials (9):** `blender-kiln`, `mcp-for-blender` (+ `references/`), `glb-forge`, `asset-harmonizer`, `polyspoon`, `material-maker`, `mesh-splatting`, `triposr`, `sand3d-to-roblox`.
+- **2D Pixel Art, AI Sprites, VFX, Maps & Testing (33):** `claude-pxl`, `rigby2d`, `tdsm`, `generate2dmedia`, `generate2dsprite`, `generate2dmap`, `wang-tiles`, `water-shorelines`, `see-through`, `atmospheric-perspective`, `shadowcasting`, `sprite-stacking`, `pixel-perfect`, `loot-window`, `video2dsprite`, `sprite-gen`, `codeart2d`, `backgroundremover`, `xprite-pixelate`, `pixel-snapper`, `spritefusion-pixel-snapper`, `spritefusion-sprite-normals`, `image-to-pixel`, `flat2iso`, `pixelorama`, `ldtk`, `lpc-character-generator`, `creature-gen`, `pixelfx`, `vfx-forge`, `pixel-art-atlas`, `pixel-asset-manager`, `voxl`.
+- **3D Authoring, Reconstruction, Blender MCP & PBR Materials (10):** `blender-skills` (94 Blender MCP sub-skills), `blender-kiln`, `mcp-for-blender` (+ `references/`), `glb-forge`, `asset-harmonizer`, `polyspoon`, `material-maker`, `mesh-splatting`, `triposr`, `sand3d-to-roblox`.
 
 ## Hierarchical Agent Tree (`agents/`)
 

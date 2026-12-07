@@ -52,3 +52,9 @@
 [submodule "libraries/org.opengameart.liberatedpixelcup"]
 	path = libraries/org.opengameart.liberatedpixelcup
 	url = https://github.com/OpenGameArt/LiberatedPixelCup.git
+[submodule "libraries/com.github.rhinoc.xprite-pixelate"]
+	path = libraries/com.github.rhinoc.xprite-pixelate
+	url = https://github.com/rhinoc/xprite-pixelate.git
+[submodule "libraries/com.github.gameautoresearch.gameautoresearch"]
+	path = libraries/com.github.gameautoresearch.gameautoresearch
+	url = https://github.com/gameautoresearch/gameautoresearch.github.io.git

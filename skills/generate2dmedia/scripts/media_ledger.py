@@ -31,11 +31,11 @@ import uuid
 
 # The package release this skill ships with (D29). generate2dmedia is stdlib-only and vendors no
 # forge_core, so it carries the same constant as forge_core.FORGE_PACKAGE_VERSION (a test keeps them equal).
-FORGE_PACKAGE_VERSION = "0.6.0"
+FORGE_PACKAGE_VERSION = "0.7.0"
 LEDGER_API_VERSION = "1"
 STATUSES = ("reserved", "done", "failed", "unknown", "not_sent")
 FINAL_STATUSES = STATUSES[1:]
-ROUTES = ("rest", "codex-cli", "grok-cli", "grok-acp")
+ROUTES = ("rest", "codex-cli", "antigravity-cli", "grok-cli", "grok-acp")
 QUOTA_ROUTES = ROUTES[1:]
 MAX_PAID_ENV = "FORGE_MAX_PAID_REQUESTS"
 # Opt-in session cap of the local CLI routes: quota calls per kind within a window of hours.

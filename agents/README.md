@@ -1,6 +1,6 @@
 # Hierarchical Agent Tree & Orchestration Index (`agents/`)
 
-Welcome to the **`game-dev-skills` Agent Tree**. Because this hub spans **2D, 2.5D (Isometric / Fake-3D / Sprite-Stacking / HD-2D / Retro FPS), and 3D** across **92 top-level skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` subskills**, **24 Reverse-DNS libraries**, **5 asset collections**, and **39 Python CLI tools**, agents never load everything blindly.
+Welcome to the **`game-dev-skills` Agent Tree**. Because this hub spans **2D, 2.5D (Isometric / Fake-3D / Sprite-Stacking / HD-2D / Retro FPS), and 3D** across **99 top-level skills**, **94 `blender-skills` sub-skills**, **79 `awesome-gamedev` sub-skills**, **78 `claude-code-game-studios` subskills**, **29 Reverse-DNS libraries**, **5 asset collections**, and **41 Python CLI tools**, agents never load everything blindly.
 
 Instead, every task enters at the root (`AGENTS.md` -> `agents/`) through either one of the **5 Root Cross-Tool Pipeline Agents** or the **Hierarchical Game-Domain Tree**:
 
@@ -94,9 +94,9 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 
 ---
 
-## Complete Coverage Ledger (92 Top-Level Skills & 39 Python CLI Tools)
+## Complete Coverage Ledger (99 Top-Level Skills & 41 Python CLI Tools)
 
-### All 92 Top-Level Skills (`skills/*/SKILL.md`)
+### All 99 Top-Level Skills (`skills/*/SKILL.md`)
 
 | Skill | Primary Owning Agent | Secondary / Cross-Branch Agent |
 |---|---|---|
@@ -105,10 +105,12 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `awesome-gamedev` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) |
 | `backgroundremover` | [`03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md`](03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md) | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) |
 | `blender-kiln` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | [`04-3d-worlds-pipeline/asset-harmonizer-specialist.md`](04-3d-worlds-pipeline/asset-harmonizer-specialist.md) |
+| `blender-skills` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | [`04-3d-worlds-pipeline/asset-harmonizer-specialist.md`](04-3d-worlds-pipeline/asset-harmonizer-specialist.md) |
 | `boids-flocking` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) |
 | `build-67js-scene` | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) | — |
 | `camera-follow-2d` | [`01-2d-games/2d-platformer-specialist.md`](01-2d-games/2d-platformer-specialist.md) | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) |
 | `claude-code-game-studios` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
+| `claude-pxl` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) | [`02-25d-isometric/25d-fake3d-hd2d-specialist.md`](02-25d-isometric/25d-fake3d-hd2d-specialist.md) |
 | `codeart2d` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) | — |
 | `colyseus` | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) | — |
 | `crafting-systems` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | — |
@@ -120,8 +122,10 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `flat2iso` | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md) | — |
 | `freemocap` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) |
 | `game-ai-adversarial-search` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) |
+| `game-autoresearch` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
 | `game-engineering` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) |
 | `game-feel` | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) | [`01-2d-games/2d-platformer-specialist.md`](01-2d-games/2d-platformer-specialist.md), [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) |
+| `game-health-bar` | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) | [`game-feel-qa.md`](game-feel-qa.md), [`01-2d-games/2d-platformer-specialist.md`](01-2d-games/2d-platformer-specialist.md), [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) |
 | `gamedev-vfx-rig-mcp` | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) |
 | `generate2dmap` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md) |
 | `generate2dmedia` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) | — |
@@ -169,6 +173,7 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `polyspoon` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | — |
 | `recastnavigation` | [`04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md`](04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md) | — |
 | `render-67js-media` | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) | — |
+| `rigby2d` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) | [`02-25d-isometric/25d-fake3d-hd2d-specialist.md`](02-25d-isometric/25d-fake3d-hd2d-specialist.md) |
 | `sand3d-to-roblox` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) | — |
 | `see-through` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md), [`02-25d-isometric/25d-fake3d-hd2d-specialist.md`](02-25d-isometric/25d-fake3d-hd2d-specialist.md), [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) |
 | `shadowcasting` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md) |
@@ -179,6 +184,7 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `spritefusion-pixel-snapper` | [`03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md`](03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md) | — |
 | `spritefusion-sprite-normals` | [`03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md`](03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md) | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md), [`02-25d-isometric/25d-fake3d-hd2d-specialist.md`](02-25d-isometric/25d-fake3d-hd2d-specialist.md) |
 | `sustainable-indie-dev` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md) | [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
+| `tdsm` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) |
 | `terrain3d` | [`04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md`](04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md) | — |
 | `the-forge` | [`04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md`](04-3d-worlds-pipeline/3d-world-physics-engine-specialist.md) | — |
 | `three-quarks` | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) |
@@ -191,9 +197,10 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `wang-tiles` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md) |
 | `water-shorelines` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md), [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) |
 | `web-2d-games` | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) | [`01-2d-games/2d-platformer-specialist.md`](01-2d-games/2d-platformer-specialist.md) |
+| `xprite-pixelate` | [`03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md`](03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md) | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) |
 | `yuka` | [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md) |
 
-### All 39 Python CLI Tools (`tools/*.py`)
+### All 41 Python CLI Tools (`tools/*.py`)
 
 > **Strict `tools/` Boundary:** `tools/` strictly forbids project-specific, game-specific, or character/boss/lore-specific scripts. Keep only reusable, project-agnostic CLI tools in `tools/`; place all game-specific scripts under `projects/<project_name>/`.
 
@@ -208,6 +215,7 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `tools/creature_gen.py` | [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) |
 | `tools/effekseer_tool.py` | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) |
 | `tools/flat2iso.py` | [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md) |
+| `tools/game_autoresearch_tool.py` | [`00-orchestrator/game-director-router.md`](00-orchestrator/game-director-router.md), [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
 | `tools/gamedev_vfx_rig_mcp.py` | [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md), [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md) |
 | `tools/glb_forge.py` | [`04-3d-worlds-pipeline/3d-model-material-forge.md`](04-3d-worlds-pipeline/3d-model-material-forge.md), [`04-3d-worlds-pipeline/asset-harmonizer-specialist.md`](04-3d-worlds-pipeline/asset-harmonizer-specialist.md), [`05-web-multiplayer-qa/web-multiplayer-specialist.md`](05-web-multiplayer-qa/web-multiplayer-specialist.md) |
 | `tools/godot_pixel_tool.py` | [`02-25d-isometric/25d-fake3d-hd2d-specialist.md`](02-25d-isometric/25d-fake3d-hd2d-specialist.md), [`03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md`](03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md), [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
@@ -238,3 +246,4 @@ Every agent chain passes a lightweight **Handoff Receipt** (or `--json` output f
 | `tools/voxl_client.py` | [`05-web-multiplayer-qa/level-qa-playtest-specialist.md`](05-web-multiplayer-qa/level-qa-playtest-specialist.md) |
 | `tools/wang_tiles.py` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md), [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md) |
 | `tools/water_shorelines.py` | [`01-2d-games/2d-topdown-rpg-roguelike-specialist.md`](01-2d-games/2d-topdown-rpg-roguelike-specialist.md), [`02-25d-isometric/25d-isometric-flat2iso-specialist.md`](02-25d-isometric/25d-isometric-flat2iso-specialist.md), [`03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md`](03-2d-asset-vfx-forge/vfx-shaders-juice-specialist.md) |
+| `tools/xprite_pixelate_tool.py` | [`03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md`](03-2d-asset-vfx-forge/pixel-cleanup-normals-pipeline.md), [`03-2d-asset-vfx-forge/pixel-character-creature-forge.md`](03-2d-asset-vfx-forge/pixel-character-creature-forge.md) |
