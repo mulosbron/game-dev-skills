@@ -1,0 +1,78 @@
+{
+  "name": "stanford-game-ai-skillset",
+  "version": "1.0.0",
+  "source": {
+    "video": "G-Code_-_1_SAATLI_K_KURS_I_LE_SIFIRDAN_OYUN_YAP_Stanford_u_niversitesinde_Claude_F7DJkb.mp4",
+    "duration": "01:20:54",
+    "topic": "Adversarial Search & Game Playing (Two-Player Zero-Sum Games, Expectimax, Minimax, Expectiminimax, Evaluation Functions, Alpha-Beta Pruning)"
+  },
+  "skills": [
+    {
+      "name": "game-formalizer",
+      "path": "skills/game-formalizer/SKILL.md",
+      "timestamps": "00:01 - 15:08",
+      "summary": "Formalizes turn-taking, fully observable, two-player zero-sum (and chance-augmented) games into state-based models."
+    },
+    {
+      "name": "adversarial-search-solver",
+      "path": "skills/adversarial-search-solver/SKILL.md",
+      "timestamps": "15:08 - 56:56",
+      "summary": "Selects and executes Policy Evaluation, Expectimax, Minimax, or Expectiminimax and verifies minimax bound inequalities."
+    },
+    {
+      "name": "evaluation-function-designer",
+      "path": "skills/evaluation-function-designer/SKILL.md",
+      "timestamps": "56:56 - 01:02:55",
+      "summary": "Designs depth-limited search cutoffs and linear feature-based evaluation functions Eval(s) = w · phi(s)."
+    },
+    {
+      "name": "alpha-beta-optimizer",
+      "path": "skills/alpha-beta-optimizer/SKILL.md",
+      "timestamps": "01:02:55 - 01:20:48",
+      "summary": "Applies alpha-beta pruning with interval bounds and Eval(s)-guided move ordering to reduce O(b^{2d}) toward O(b^d)."
+    }
+  ],
+  "tools": [
+    {
+      "name": "tool_schemas",
+      "path": "tools/tool_schemas.json",
+      "description": "JSON Schema definitions for registering the skillset tools with LLM/agent frameworks."
+    },
+    {
+      "name": "game_engine",
+      "path": "tools/game_engine.py",
+      "description": "Core Game abstract interface and built-in games (BucketsGame, CoinBucketsGame, HalvingGame, TreeGame)."
+    },
+    {
+      "name": "solvers",
+      "path": "tools/solvers.py",
+      "description": "Policy Evaluation, Expectimax, Minimax, Expectiminimax, and Alpha-Beta Pruning with move ordering and trace hooks."
+    },
+    {
+      "name": "eval_framework",
+      "path": "tools/eval_framework.py",
+      "description": "Feature extraction, linear evaluation function engine, and Max/Min move ordering helpers."
+    },
+    {
+      "name": "complexity_calculator",
+      "path": "tools/complexity_calculator.py",
+      "description": "Computes node counts and effective depth gains for Minimax, Random Alpha-Beta, and Best-Order Alpha-Beta."
+    },
+    {
+      "name": "cli_tool",
+      "path": "tools/cli_tool.py",
+      "description": "Command-line interface exposing solve, evaluate, bounds, prune-trace, and complexity subcommands."
+    }
+  ],
+  "scripts": [
+    "scripts/01_play_halving_game.py",
+    "scripts/02_buckets_policy_matrix.py",
+    "scripts/03_expectiminimax_coin_buckets.py",
+    "scripts/04_alpha_beta_tracer.py",
+    "scripts/05_depth_limited_eval_demo.py",
+    "scripts/06_run_all_demos.py"
+  ],
+  "tests": [
+    "tests/test_skillset.py"
+  ]
+}

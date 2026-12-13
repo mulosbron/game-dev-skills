@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Agent-callable tool schemas extracted from the Stanford CS221 Games lecture.",
+  "tools": [
+    {
+      "name": "solve_game",
+      "description": "Solves a two-player zero-sum or chance-augmented game using Minimax, Expectimax, Expectiminimax, or Alpha-Beta Pruning.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": ["buckets", "coin-buckets", "halving"],
+            "description": "Built-in lecture game to solve."
+          },
+          "algorithm": {
+            "type": "string",
+            "enum": ["minimax", "expectimax", "expectiminimax", "alpha-beta"],
+            "description": "Adversarial search algorithm to execute."
+          },
+          "n": {
+            "type": "integer",
+            "minimum": 1,
+            "default": 15,
+            "description": "Starting integer n (used only when game is 'halving')."
+          },
+          "max_depth": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Optional depth cutoff in plies (triggers Eval(s) when reached)."
+          },
+          "order_moves": {
+            "type": "boolean",
+            "default": false,
+            "description": "Whether to order Alpha-Beta successors using Eval(s) (descending for Max, ascending for Min)."
+          }
+        },
+        "required": ["game", "algorithm"]
+      }
+    },
+    {
+      "name": "evaluate_policy_matrix",
+      "description": "Evaluates the 2x2 interaction matrix between agent policies (pi_max vs pi_exptmax) and opponent policies (pi_min vs stochastic pi_7) on the Buckets game and verifies all three Minimax bound inequalities.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "buckets": {
+            "type": "object",
+            "description": "Optional custom bucket dictionary mapping bucket names to lists of numbers (defaults to A=[-50,50], B=[1,3], C=[-5,15])."
+          }
+        }
+      }
+    },
+    {
+      "name": "trace_alpha_beta",
+      "description": "Runs a step-by-step Alpha-Beta pruning trace on a game tree, logging alpha/beta interval updates and pruned subtrees.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "example": {
+            "type": "string",
+            "enum": ["simple", "swapped", "three-branch"],
+            "default": "three-branch",
+            "description": "Built-in lecture tree example to trace."
+          }
+        },
+        "required": ["example"]
+      }
+    },
+    {
+      "name": "analyze_search_complexity",
+      "description": "Calculates node counts and effective depth gains for Minimax O(b^{2d}), Random-Order Alpha-Beta O(b^{1.5d}), and Best-Order Alpha-Beta O(b^d).",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "branching": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Branching factor b (e.g., 35 for Chess)."
+          },
+          "depth": {
+            "type": "number",
+            "minimum": 1,
+            "description": "Full-move depth d (2d plies; e.g., 50 for Chess)."
+          }
+        },
+        "required": ["branching", "depth"]
+      }
+    }
+  ]
+}

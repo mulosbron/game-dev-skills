@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        font-size: [10, 12]
+        width-mode: [monospaced, proportional]
+        font-format: [otf, otf.woff, otf.woff2, ttf, ttf.woff, ttf.woff2, ms.bitmap.ttf, otb, dfont, bdf, pcf]
+      fail-fast: false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.3.3
+      - name: Install dependencies
+        run: uv sync
+      - name: Build
+        run: uv run -m tools.build_fonts --cleanup --font-sizes ${{ matrix.font-size }} --width-modes ${{ matrix.width-mode }} --font-formats ${{ matrix.font-format }}
+      - name: Release
+        uses: softprops/action-gh-release@v3.0.4
+        with:
+          files: ./build/releases/*.zip

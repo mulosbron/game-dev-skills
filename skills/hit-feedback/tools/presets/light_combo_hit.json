@@ -1,0 +1,20 @@
+{
+  "name": "light_combo_hit",
+  "description": "Fast multi-hit attack preset with shorter hit stop so rapid combos stay snappy.",
+  "stop_ticks": 2,
+  "stop_ticks_kill": 9,
+  "flash_ticks": 2,
+  "knock_px": 7.0,
+  "knock_ticks": 6,
+  "shake_px": 2.0,
+  "shake_ticks": 6,
+  "drops": 6,
+  "drops_kill": 28,
+  "spark_ticks": 4,
+  "spark_rays": [4, 7, 5, 2],
+  "trail_ticks": 5,
+  "trail_degrees": 90.0,
+  "number_ticks": 40,
+  "kill_slow": 0.3,
+  "kill_slow_ticks": 12
+}

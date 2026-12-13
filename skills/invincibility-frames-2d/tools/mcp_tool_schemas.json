@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "skillset": "invincibility-frames-2d",
+  "source": "https://www.spritecook.ai/blog/invincibility-frames-2d-blink-flash",
+  "tools": [
+    {
+      "name": "simulate_iframes_timeline",
+      "description": "Simulate the 60 Hz 2D invincibility frames state machine and export tick-by-tick visual states in ASCII, JSON, or CSV format.",
+      "command_template": "python3 tools/iframe_simulator.py --look {look} --ticks {ticks} --duration {duration} --hit-stop {hit_stop} --format {format}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "look": {
+            "type": "string",
+            "enum": [
+              "all", "none", "blink", "see_through", "fade",
+              "flash_red", "flash_white", "dark", "rainbow",
+              "jitter", "squash", "outline", "echo", "bubble", "sparkles"
+            ],
+            "default": "all"
+          },
+          "ticks": { "type": "integer", "minimum": 1, "default": 40 },
+          "duration": { "type": "integer", "minimum": 0, "default": 90 },
+          "hit_stop": { "type": "integer", "minimum": 0, "default": 4 },
+          "format": { "type": "string", "enum": ["ascii", "json", "csv"], "default": "ascii" }
+        },
+        "required": ["look"]
+      }
+    },
+    {
+      "name": "render_iframes_preview_gif",
+      "description": "Render a pixel-accurate animated GIF preview of one or all 13 invincibility frame looks on an RGBA PNG sprite (or built-in demo sprite).",
+      "command_template": "python3 tools/sprite_previewer.py --look {look} --ticks {ticks} --scale {scale} --output {output}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "input": { "type": "string", "description": "Path to RGBA PNG sprite. Omit and set demo=true for built-in sprite." },
+          "demo": { "type": "boolean", "default": false },
+          "look": {
+            "type": "string",
+            "enum": [
+              "all", "blink", "see_through", "fade",
+              "flash_red", "flash_white", "dark", "rainbow",
+              "jitter", "squash", "outline", "echo", "bubble", "sparkles"
+            ],
+            "default": "blink"
+          },
+          "ticks": { "type": "integer", "minimum": 1, "default": 96 },
+          "scale": { "type": "integer", "minimum": 1, "default": 4 },
+          "output": { "type": "string", "description": "Output .gif path (or directory when look='all')." }
+        },
+        "required": ["output"]
+      }
+    },
+    {
+      "name": "scaffold_iframes_component",
+      "description": "Install and configure the tested Godot 4 or Unity i-Frames component, shader, and extras scripts into a target game project directory.",
+      "command_template": "python3 tools/scaffold_iframes.py --engine {engine} --target {target} --look {look} --duration {duration} --hit-stop {hit_stop}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "engine": { "type": "string", "enum": ["godot", "unity"] },
+          "target": { "type": "string", "description": "Destination directory in the target project." },
+          "look": { "type": "string", "default": "BLINK" },
+          "duration": { "type": "integer", "minimum": 0, "default": 90 },
+          "hit_stop": { "type": "integer", "minimum": 0, "default": 4 },
+          "res_prefix": { "type": "string", "default": "res:/", "description": "Godot res:// preload prefix." }
+        },
+        "required": ["engine", "target"]
+      }
+    }
+  ]
+}

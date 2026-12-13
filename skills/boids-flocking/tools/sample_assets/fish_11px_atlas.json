@@ -1,0 +1,112 @@
+{
+  "kind": "fish",
+  "facing": "right",
+  "cell_width": 14,
+  "cell_height": 10,
+  "rows_pitch_deg": [
+    -15,
+    0,
+    15
+  ],
+  "cols_frames": 4,
+  "upscale": 1,
+  "image": "fish_11px_sheet.png",
+  "frames": [
+    {
+      "pitch_deg": -15,
+      "frame_index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": -15,
+      "frame_index": 1,
+      "x": 14,
+      "y": 0,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": -15,
+      "frame_index": 2,
+      "x": 28,
+      "y": 0,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": -15,
+      "frame_index": 3,
+      "x": 42,
+      "y": 0,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 0,
+      "x": 0,
+      "y": 10,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 1,
+      "x": 14,
+      "y": 10,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 2,
+      "x": 28,
+      "y": 10,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 3,
+      "x": 42,
+      "y": 10,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 0,
+      "x": 0,
+      "y": 20,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 1,
+      "x": 14,
+      "y": 20,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 2,
+      "x": 28,
+      "y": 20,
+      "w": 14,
+      "h": 10
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 3,
+      "x": 42,
+      "y": 20,
+      "w": 14,
+      "h": 10
+    }
+  ]
+}

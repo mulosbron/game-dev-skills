@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0.0",
+  "skillset": "2d-camera-follow-skillset",
+  "source": "https://www.spritecook.ai/blog/2d-camera-follow-dead-zone-look-ahead",
+  "tools": [
+    {
+      "name": "scale_camera_params",
+      "description": "Scale all eight 2D follow camera mode parameters from the 128x128 px @ 60 Hz baseline to a target viewport resolution, Unity PPU, and tick rate.",
+      "entrypoint": "skills/2d-camera-follow/scripts/scale_camera_params.py",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "view_width": {
+            "type": "number",
+            "default": 128,
+            "description": "Viewport width in pixels"
+          },
+          "view_height": {
+            "type": "number",
+            "default": 128,
+            "description": "Viewport height in pixels"
+          },
+          "ppu": {
+            "type": "number",
+            "default": 16,
+            "description": "Unity pixels per unit"
+          },
+          "fps": {
+            "type": "number",
+            "default": 60,
+            "description": "Simulation ticks per second"
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "markdown",
+              "json"
+            ],
+            "default": "json"
+          }
+        }
+      }
+    },
+    {
+      "name": "audit_project_camera",
+      "description": "Scan a 2D game project directory to detect the engine (Godot, Unity, JS/TS), viewport hints, existing camera scripts, physics step hooks, and screen shake references.",
+      "entrypoint": "skills/2d-camera-follow/scripts/audit_project_camera.py",
+      "parameters": {
+        "type": "object",
+        "required": [
+          "project_dir"
+        ],
+        "properties": {
+          "project_dir": {
+            "type": "string",
+            "description": "Absolute or relative path to the game project"
+          },
+          "json": {
+            "type": "boolean",
+            "default": true
+          }
+        }
+      }
+    },
+    {
+      "name": "verify_camera_sim",
+      "description": "Run the automated benchmark test suite validating all 8 2D follow camera modes (locked, smooth, dead zone, room by room, look-ahead, POI, aim offset, two targets) against SpriteCook reference numbers.",
+      "entrypoint": "skills/2d-camera-follow/scripts/verify_camera_sim.py",
+      "parameters": {
+        "type": "object",
+        "properties": {}
+      }
+    }
+  ]
+}

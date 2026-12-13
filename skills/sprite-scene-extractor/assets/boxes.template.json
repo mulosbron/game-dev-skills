@@ -1,0 +1,54 @@
+{
+  "defaults": {
+    "filter_size": 3,
+    "threshold": 70.0,
+    "closing_iterations": 2,
+    "fill_holes": true
+  },
+  "props": [
+    {
+      "name": "lantern",
+      "box": [110, 85, 42, 54],
+      "cleanup": {
+        "trim_top": 4,
+        "trim_bottom": 0,
+        "trim_left": 0,
+        "trim_right": 0,
+        "drop_colors": [[74, 122, 62]],
+        "color_tolerance": 38.0,
+        "border_only": true,
+        "remove_glow": true,
+        "remove_shadow": false,
+        "border_depth": 6
+      }
+    },
+    {
+      "name": "hanging_sign",
+      "box": [245, 72, 46, 40],
+      "cleanup": {
+        "trim_top": 3,
+        "remove_glow": false,
+        "remove_shadow": false
+      }
+    },
+    {
+      "name": "treasure_chest",
+      "box": [315, 118, 38, 34],
+      "cleanup": {
+        "drop_colors": [[74, 122, 62]],
+        "color_tolerance": 36.0,
+        "border_only": true,
+        "remove_shadow": true,
+        "border_depth": 2
+      }
+    },
+    {
+      "name": "bush_left",
+      "box": [48, 125, 44, 38],
+      "cleanup": {
+        "remove_shadow": false,
+        "remove_glow": false
+      }
+    }
+  ]
+}

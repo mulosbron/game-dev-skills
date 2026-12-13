@@ -1,0 +1,125 @@
+{
+  "reference_character": {
+    "width_px": 20,
+    "height_px": 36
+  },
+  "timing_and_cover": {
+    "ease_time_s": 0.2,
+    "ease_frames_at_60fps": 12,
+    "cover_grid": [
+      3,
+      4
+    ],
+    "cover_needed": 0.25,
+    "min_hidden_points": 3
+  },
+  "bayer_4x4": [
+    0,
+    8,
+    2,
+    10,
+    12,
+    4,
+    14,
+    6,
+    3,
+    11,
+    1,
+    9,
+    15,
+    7,
+    13,
+    5
+  ],
+  "modes": {
+    "FADE": {
+      "fade_to": 0.4,
+      "new_colors_added": "many (blends sprite with background)",
+      "disable_value": {
+        "fade_to": 1.0
+      }
+    },
+    "DITHER": {
+      "clear_radius": 18.0,
+      "soft": 16.0,
+      "keep": 0.0,
+      "new_colors_added": 0,
+      "disable_value": {
+        "clear_radius": 0.0,
+        "soft": 0.0
+      }
+    },
+    "DITHERED_FADE": {
+      "clear_radius": 18.0,
+      "soft": 16.0,
+      "keep": 0.375,
+      "keep_pixels_per_16": 6,
+      "note": "0.4 lands on the same 6 of 16 Bayer step as 0.375",
+      "new_colors_added": 0,
+      "disable_value": {
+        "clear_radius": 0.0,
+        "soft": 0.0
+      }
+    },
+    "CUTOUT": {
+      "hole_radius": 22.0,
+      "soft": 0.0,
+      "keep": 0.0,
+      "new_colors_added": 0,
+      "disable_value": {
+        "hole_radius": 0.0
+      }
+    },
+    "SILHOUETTE_LIGHT": {
+      "mode": "SILHOUETTE",
+      "color_rgb8": [
+        118,
+        214,
+        255
+      ],
+      "color_rgba_float": [
+        0.463,
+        0.839,
+        1.0,
+        1.0
+      ],
+      "new_colors_added": 1
+    },
+    "SILHOUETTE_DARK": {
+      "mode": "SILHOUETTE",
+      "color_rgb8": [
+        38,
+        42,
+        58
+      ],
+      "color_rgba_float": [
+        0.149,
+        0.165,
+        0.227,
+        1.0
+      ],
+      "new_colors_added": 1
+    },
+    "OUTLINE": {
+      "mode": "OUTLINE",
+      "color_rgb8": [
+        250,
+        250,
+        240
+      ],
+      "color_rgba_float": [
+        0.98,
+        0.98,
+        0.941,
+        1.0
+      ],
+      "width_px": 1,
+      "requires_1px_clear_frame_border": true,
+      "new_colors_added": 1
+    },
+    "NONE": {
+      "mode": "NONE",
+      "description": "Leave character occluded behind small canopies or intentional hiding spots"
+    }
+  }
+}

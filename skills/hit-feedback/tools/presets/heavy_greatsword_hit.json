@@ -1,0 +1,20 @@
+{
+  "name": "heavy_greatsword_hit",
+  "description": "Heavy/charged strike preset with extended freeze, stronger knockback, and heavier shake.",
+  "stop_ticks": 8,
+  "stop_ticks_kill": 11,
+  "flash_ticks": 3,
+  "knock_px": 18.0,
+  "knock_ticks": 10,
+  "shake_px": 5.0,
+  "shake_ticks": 12,
+  "drops": 16,
+  "drops_kill": 36,
+  "spark_ticks": 4,
+  "spark_rays": [7, 13, 10, 4],
+  "trail_ticks": 8,
+  "trail_degrees": 125.0,
+  "number_ticks": 50,
+  "kill_slow": 0.25,
+  "kill_slow_ticks": 15
+}

@@ -1,0 +1,46 @@
+// UV lookup sprite shader for Godot 4 (Forward+ and Compatibility renderers).
+// Assign the baked lookup sprite sheet / frame to the Sprite2D or AnimatedSprite2D texture.
+// Set `skin` to the fitted frame-0 repaint (same pixel size as one frame).
+// Set `line_color` to the skin's detected outline color (printed by `uv_bake.py fit-skin`).
+//
+// REQUIRED PROJECT / IMPORT SETTINGS:
+// - Project Settings -> Rendering -> Viewport -> HDR 2D = OFF (prevents coordinate corruption).
+// - Import both lookup and skin textures with:
+//     Compress Mode = Lossless
+//     Mipmaps Generate = OFF
+//     Texture Filter (CanvasItem) = Nearest
+//
+// Lookup channel layout (plain 0..255 integers):
+//   R = x coordinate in `skin`
+//   G = y coordinate in `skin`
+//   B = 255 on line-art pixels, 0 otherwise
+//   A = 255 on body pixels, 128 on 5 px margin pixels, 0 empty
+
+shader_type canvas_item;
+
+// Mirrors apply_lookup() in scripts/uv_bake.py.
+uniform sampler2D skin : filter_nearest, repeat_disable;
+uniform vec4 line_color : source_color = vec4(0.1, 0.05, 0.1, 1.0);
+
+varying vec4 tint;
+
+void vertex() {
+	tint = COLOR;    // node and self tint, applied again at the end
+}
+
+void fragment() {
+	vec4 cell = texture(TEXTURE, UV);
+	ivec2 at = ivec2(round(cell.rg * 255.0));
+	ivec2 size = textureSize(skin, 0);
+	if (cell.a < 0.25 || at.x >= size.x || at.y >= size.y) {
+		discard;
+	}
+	vec4 paint = texelFetch(skin, at, 0);
+	if (paint.a < 0.5) {
+		discard;
+	}
+	if (cell.b > 0.5) {
+		paint = vec4(line_color.rgb, 1.0);
+	}
+	COLOR = paint * tint;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "spritecook-pond-10-tone",
+  "description": "Default 10-tone indexed palette for layered pixel art pond water (dark to light water tones 0-6, shallow water 7, back bank mud 8 and grass 9).",
+  "luma_weights": [0.3, 0.59, 0.11],
+  "damp_ground_brightness": 0.82,
+  "tones": [
+    { "index": 0, "role": "water_deepest_shadow", "hex": "#1d3a44", "rgb": [29, 58, 68] },
+    { "index": 1, "role": "water_deep",           "hex": "#24505a", "rgb": [36, 80, 90] },
+    { "index": 2, "role": "water_base",           "hex": "#2e6468", "rgb": [46, 100, 104] },
+    { "index": 3, "role": "water_mid_sky_rim",    "hex": "#3f8484", "rgb": [63, 132, 132] },
+    { "index": 4, "role": "water_near_sky",       "hex": "#5d9fa6", "rgb": [93, 159, 166] },
+    { "index": 5, "role": "water_lap_accent",     "hex": "#6fb3a8", "rgb": [111, 179, 168] },
+    { "index": 6, "role": "water_highlight",      "hex": "#c4ece2", "rgb": [196, 236, 226] },
+    { "index": 7, "role": "shallow_over_mud",     "hex": "#5a9384", "rgb": [90, 147, 132] },
+    { "index": 8, "role": "bank_mud",             "hex": "#2c3b36", "rgb": [44, 59, 54] },
+    { "index": 9, "role": "bank_grass",           "hex": "#2d5246", "rgb": [45, 82, 70] }
+  ]
+}

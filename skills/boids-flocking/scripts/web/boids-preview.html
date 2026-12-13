@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>2D Boids Flocking Birds &amp; Schools of Fish — Live Debugger</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --panel: #1e293b;
+    --border: #334155;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 14px;
+  }
+  header { text-align: center; max-width: 960px; }
+  h1 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  p.sub { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+  .stage-wrap {
+    position: relative;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    background: #0b1220;
+  }
+  canvas {
+    display: block;
+    width: 960px;
+    max-width: 95vw;
+    height: auto;
+    image-rendering: pixelated;
+    cursor: crosshair;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    max-width: 960px;
+    width: 100%;
+  }
+  button {
+    background: #0f172a;
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  button:hover { border-color: var(--accent); }
+  button.active { background: #0369a1; border-color: var(--accent); color: #fff; }
+  .stats {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>2D Boids Flocking Birds &amp; Schools of Fish</h1>
+    <p class="sub">Hold mouse in the water to scare the fish · Press <strong>Space</strong> to toggle Bird #0 debug vectors · Toggle Boids Rules to see the off-switch collapse</p>
+  </header>
+
+  <div class="stage-wrap">
+    <canvas id="scene" width="480" height="268"></canvas>
+  </div>
+
+  <div class="controls">
+    <button id="btnDebug">Debug Bird #0 (Space)</button>
+    <button id="btnRules" class="active">Boids Rules: ON</button>
+    <button id="btnSkim">Trigger Swallow Skim</button>
+    <button id="btnReset">Reset (18s Warm-up)</button>
+    <div class="stats" id="stats">Mean bird speed: -- px/s | Scared fish: 0/20</div>
+  </div>
+
+  <div class="legend">
+    <span><i class="dot" style="background:#ef4444"></i>Separation (red)</span>
+    <span><i class="dot" style="background:#3b82f6"></i>Alignment (blue)</span>
+    <span><i class="dot" style="background:#22c55e"></i>Cohesion (green)</span>
+    <span><i class="dot" style="background:#f59e0b"></i>Pendulum Goal (amber)</span>
+  </div>
+
+<script>
+const TAU = Math.PI * 2;
+const DT = 1 / 60;
+const WATER_Y = 173;
+
+function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+function posmod(a, b) { return ((a % b) + b) % b; }
+function cap(x, y, m) {
+  const l = Math.hypot(x, y);
+  if (l > m) { const k = m / l; return [x * k, y * k]; }
+  return [x, y];
+}
+
+function makeRng(seed) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s * 1664525 + 1013904223) >>> 0;
+    return s / 4294967296;
+  };
+}
+
+const SWALLOWS_CFG = {
+  count: 24, radius: 30, sep_radius: 12,
+  w_sep: 1.5, w_ali: 0.9, w_coh: 0.4, w_goal: 2.4, w_walls: 2.6, w_flee: 0,
+  vmin: 25, vmax: 200, acc: 500, slack: 22,
+  a: 160, period: 6, b: 28, c: 20, cx: 255, cy: 106,
+  lag_l: 1.34, wander: 4, margin: 6,
+  wall_y_max: 165, flee_radius: 40
+};
+
+const FISH_CFG = {
+  count: 20, radius: 34, sep_radius: 12,
+  w_sep: 1.8, w_ali: 2.5, w_coh: 0.7, w_goal: 1.3, w_walls: 3.0, w_flee: 3.5,
+  vmin: 25, vmax: 56, acc: 200, slack: 16,
+  a: 95, period: 12, b: 9, c: 0, cx: 285, cy: 206,
+  lag_l: 1.5, wander: 1.5, margin: 9,
+  wall_x_min: 172, wall_x_max: 398, wall_y_min: 184, wall_y_max: 230, flee_radius: 40
+};
+
+class Flock {
+  constructor(cfg, seed = 42) {
+    this.cfg = { ...cfg };
+    this.n = cfg.count;
+    const rng = makeRng(seed);
+    this.px = new Float64Array(this.n);
+    this.py = new Float64Array(this.n);
+    this.vx = new Float64Array(this.n);
+    this.vy = new Float64Array(this.n);
+    this.fx = new Float64Array(this.n);
+    this.fy = new Float64Array(this.n);
+    this.top = new Float64Array(this.n);
+    this.space = new Float64Array(this.n);
+    this.lag = new Float64Array(this.n);
+    this.wobK = new Int32Array(this.n);
+    this.wobPx = new Float64Array(this.n);
+    this.wobPy = new Float64Array(this.n);
+    this.scared = new Uint8Array(this.n);
+    this.facing = new Int8Array(this.n);
+    this.hold = new Int16Array(this.n);
+    this.pitch = new Int8Array(this.n);
+    this.phase = new Float32Array(this.n);
+
+    this.debug = { neighbors: [], sep: [0,0], ali: [0,0], coh: [0,0], goal: [0,0], gpos: [0,0] };
+
+    for (let i = 0; i < this.n; i++) {
+      this.top[i] = cfg.vmax * (0.8 + 0.4 * rng());
+      this.space[i] = 0.7 + 0.6 * rng();
+      this.lag[i] = Math.min(Math.pow(rng(), 1.6), 0.8) * cfg.lag_l;
+      this.wobK[i] = 2 + Math.floor(rng() * 3);
+      this.wobPx[i] = rng() * TAU;
+      this.wobPy[i] = rng() * TAU;
+      this.phase[i] = rng() * 4;
+      const [gx, gy] = this.goal(i, 0);
+      this.px[i] = gx + (rng() - 0.5) * 16;
+      this.py[i] = gy + (rng() - 0.5) * 16;
+      const ang = rng() * TAU;
+      const spd = Math.max(cfg.vmin, cfg.vmax * 0.5);
+      this.vx[i] = Math.cos(ang) * spd;
+      this.vy[i] = Math.sin(ang) * spd;
+      this.facing[i] = this.vx[i] >= 0 ? 1 : -1;
+    }
+  }
+
+  goal(i, t) {
+    const c = this.cfg;
+    const w = TAU / c.period;
+    const u = w * posmod(t - this.lag[i], c.period);
+    const cu = Math.cos(u), su = Math.sin(u);
+    const wob = TAU * this.wobK[i] * posmod(t, 12) / 12;
+    return [
+      c.cx + c.a * cu + c.wander * Math.sin(wob + this.wobPx[i]),
+      c.cy + c.b * su - c.c * cu * cu + c.wander * Math.sin(wob + this.wobPy[i]),
+      -c.a * su * w,
+      (c.b * cu + 2 * c.c * cu * su) * w
+    ];
+  }
+
+  steer(i, dx, dy, speed) {
+    const l = Math.max(Math.hypot(dx, dy), 1e-9);
+    return cap((dx / l) * speed - this.vx[i], (dy / l) * speed - this.vy[i], this.cfg.acc);
+  }
+
+  step(t, dt, rulesOn, threat) {
+    const c = this.cfg;
+    const r2 = c.radius * c.radius;
+    this.debug.neighbors = [];
+
+    for (let i = 0; i < this.n; i++) {
+      let cnt = 0, avx = 0, avy = 0, mx = 0, my = 0, sx = 0, sy = 0, close = false;
+      this.scared[i] = 0;
+      const rs = c.sep_radius * this.space[i];
+      const rs2 = rs * rs;
+
+      for (let j = 0; j < this.n; j++) {
+        if (j === i) continue;
+        const dx = this.px[i] - this.px[j];
+        const dy = this.py[i] - this.py[j];
+        const d2 = dx * dx + dy * dy;
+        if (d2 < r2) {
+          cnt++; avx += this.vx[j]; avy += this.vy[j]; mx += this.px[j]; my += this.py[j];
+          if (i === 0) this.debug.neighbors.push(j);
+        }
+        if (d2 < rs2 && d2 > 1e-12) {
+          close = true; sx += dx / d2; sy += dy / d2;
+        }
+      }
+
+      let fx = 0, fy = 0;
+      let dSep = [0,0], dAli = [0,0], dCoh = [0,0];
+      if (rulesOn) {
+        if (close && c.w_sep > 0) {
+          const [ox, oy] = this.steer(i, sx, sy, c.vmax);
+          dSep = [c.w_sep * ox, c.w_sep * oy];
+          fx += dSep[0]; fy += dSep[1];
+        }
+        if (cnt > 0) {
+          if (c.w_ali > 0) {
+            const [ox, oy] = this.steer(i, avx, avy, c.vmax);
+            dAli = [c.w_ali * ox, c.w_ali * oy];
+            fx += dAli[0]; fy += dAli[1];
+          }
+          if (c.w_coh > 0) {
+            const [ox, oy] = this.steer(i, mx / cnt - this.px[i], my / cnt - this.py[i], c.vmax);
+            dCoh = [c.w_coh * ox, c.w_coh * oy];
+            fx += dCoh[0]; fy += dCoh[1];
+          }
+        }
+      }
+
+      const [gx, gy, gvx, gvy] = this.goal(i, t);
+      const gdx = gx - this.px[i], gdy = gy - this.py[i];
+      const gd = Math.hypot(gdx, gdy);
+      const pull = Math.max(gd - c.slack, 0) * 1.5 / Math.max(gd, 1e-9);
+      const [wx, wy] = cap(gvx + gdx * pull, gvy + gdy * pull, c.vmax);
+      const [gox, goy] = cap(wx - this.vx[i], wy - this.vy[i], c.acc);
+      const dGoal = [c.w_goal * gox, c.w_goal * goy];
+      fx += dGoal[0]; fy += dGoal[1];
+
+      const m = c.margin;
+      if (c.wall_x_min !== undefined) fx += c.w_walls * c.acc * clamp(((c.wall_x_min + m) - this.px[i]) / m, 0, 3);
+      if (c.wall_x_max !== undefined) fx -= c.w_walls * c.acc * clamp((this.px[i] - (c.wall_x_max - m)) / m, 0, 3);
+      if (c.wall_y_min !== undefined) fy += c.w_walls * c.acc * clamp(((c.wall_y_min + m) - this.py[i]) / m, 0, 3);
+      if (c.wall_y_max !== undefined) fy -= c.w_walls * c.acc * clamp((this.py[i] - (c.wall_y_max - m)) / m, 0, 3);
+
+      if (threat && c.w_flee > 0) {
+        const tdx = this.px[i] - threat[0];
+        const tdy = this.py[i] - threat[1];
+        if (Math.hypot(tdx, 0.75 * tdy) < c.flee_radius) {
+          this.scared[i] = 1;
+          const tl = Math.max(Math.hypot(tdx, tdy), 1e-9);
+          const [ox, oy] = this.steer(i, tdx / tl, tdy / tl + 0.6, c.vmax * 1.5);
+          fx += c.w_flee * ox; fy += c.w_flee * oy;
+        }
+      }
+
+      const [cfx, cfy] = cap(fx, fy, 2 * c.acc);
+      this.fx[i] = cfx; this.fy[i] = cfy;
+      if (i === 0) {
+        this.debug.sep = dSep; this.debug.ali = dAli; this.debug.coh = dCoh;
+        this.debug.goal = dGoal; this.debug.gpos = [gx, gy];
+      }
+    }
+
+    for (let i = 0; i < this.n; i++) {
+      this.vx[i] += this.fx[i] * dt;
+      this.vy[i] += this.fy[i] * dt;
+      const spd = Math.hypot(this.vx[i], this.vy[i]);
+      const maxSpd = this.top[i] * (this.scared[i] ? 1.4 : 1.0);
+      const cl = clamp(spd, c.vmin, maxSpd);
+      if (spd > 1e-9) { this.vx[i] *= cl / spd; this.vy[i] *= cl / spd; }
+      this.px[i] += this.vx[i] * dt;
+      this.py[i] += this.vy[i] * dt;
+
+      if (this.hold[i] > 0) this.hold[i]--;
+      if (this.hold[i] === 0 && this.vx[i] * this.facing[i] < -6) {
+        this.facing[i] = -this.facing[i];
+        this.hold[i] = 12;
+      }
+      const theta = Math.atan2(this.vy[i], Math.max(Math.abs(this.vx[i]), 1e-6)) * 180 / Math.PI;
+      const p = this.pitch[i];
+      if (p === 0) { if (theta > 11.5) this.pitch[i] = 15; else if (theta < -11.5) this.pitch[i] = -15; }
+      else if (p === 15) { if (theta < -11.5) this.pitch[i] = -15; else if (theta < 3.5) this.pitch[i] = 0; }
+      else { if (theta > 11.5) this.pitch[i] = 15; else if (theta > -3.5) this.pitch[i] = 0; }
+    }
+  }
+}
+
+const canvas = document.getElementById("scene");
+const ctx = canvas.getContext("2d");
+const statsEl = document.getElementById("stats");
+
+let birds, fish, simTime = 0, debugMode = false, rulesOn = true;
+let mouseDown = false, mousePos = [0, 0];
+let skimTimer = -1;
+
+function resetSim() {
+  birds = new Flock(SWALLOWS_CFG, 7);
+  fish = new Flock(FISH_CFG, 7);
+  simTime = 0;
+  for (let k = 0; k < 18 * 60; k++) {
+    birds.step(simTime, DT, true, null);
+    fish.step(simTime, DT, true, null);
+    simTime += DT;
+  }
+}
+
+function drawBird(x, y, dir, pitch, frame, highlight) {
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  ctx.scale(dir, 1);
+  ctx.rotate(pitch * Math.PI / 180);
+  ctx.fillStyle = highlight ? "#facc15" : "#1e2436";
+  ctx.fillRect(-5, -1, 9, 2);
+  ctx.fillStyle = highlight ? "#fef08a" : "#d9cfc1";
+  ctx.fillRect(-2, 1, 5, 1);
+  // 4-frame wing flap
+  ctx.fillStyle = highlight ? "#eab308" : "#33415c";
+  const wy = [-4, -1, 2, -2][frame];
+  ctx.fillRect(-2, wy, 3, 2);
+  ctx.restore();
+}
+
+function drawFish(x, y, dir, pitch, frame, scared) {
+  ctx.save();
+  ctx.translate(Math.round(x), Math.round(y));
+  ctx.scale(dir, 1);
+  ctx.rotate(pitch * Math.PI / 180);
+  ctx.fillStyle = scared ? "#fb923c" : "#67e8f9";
+  ctx.fillRect(-3, -1, 8, 3);
+  ctx.fillStyle = scared ? "#f97316" : "#0e7490";
+  ctx.fillRect(-3, -2, 6, 1);
+  const ty = [0, -1, 0, 1][frame];
+  ctx.fillRect(-6, -1 + ty, 3, 2);
+  ctx.restore();
+}
+
+function drawArrow(x, y, vx, vy, color) {
+  const s = 0.045;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x + vx * s, y + vy * s);
+  ctx.stroke();
+}
+
+function render() {
+  // Sky gradient
+  const sky = ctx.createLinearGradient(0, 0, 0, WATER_Y);
+  sky.addColorStop(0, "#60a5fa");
+  sky.addColorStop(1, "#bae6fd");
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 480, WATER_Y);
+
+  // Water gradient
+  const water = ctx.createLinearGradient(0, WATER_Y, 0, 268);
+  water.addColorStop(0, "#0e7490");
+  water.addColorStop(1, "#082f49");
+  ctx.fillStyle = water;
+  ctx.fillRect(0, WATER_Y, 480, 268 - WATER_Y);
+
+  // Viewport frame guide (384x216 at 20..404, 30..246)
+  ctx.strokeStyle = "rgba(255,255,255,0.16)";
+  ctx.strokeRect(20.5, 30.5, 384, 216);
+
+  // Active threat
+  let threat = null;
+  if (skimTimer >= 0) {
+    const frac = skimTimer / 1.5;
+    threat = [420 + (200 - 420) * frac, 176];
+    drawBird(threat[0], threat[1] - 4, -1, 0, Math.floor(simTime * 14) % 4, true);
+  } else if (mouseDown && mousePos[1] >= WATER_Y - 12) {
+    threat = mousePos;
+  }
+
+  if (threat) {
+    ctx.strokeStyle = "rgba(251, 146, 60, 0.55)";
+    ctx.beginPath();
+    ctx.ellipse(threat[0], threat[1], 40, 40 / 0.75, 0, 0, TAU);
+    ctx.stroke();
+  }
+
+  // Fish
+  let scaredCount = 0;
+  for (let i = 0; i < fish.n; i++) {
+    if (fish.scared[i]) scaredCount++;
+    const f = Math.floor(simTime * 8 + fish.phase[i]) % 4;
+    drawFish(fish.px[i], fish.py[i], fish.facing[i], fish.pitch[i], f, !!fish.scared[i]);
+  }
+
+  // Birds
+  let spdSum = 0;
+  for (let i = 0; i < birds.n; i++) {
+    spdSum += Math.hypot(birds.vx[i], birds.vy[i]);
+    const f = Math.floor(simTime * 12 + birds.phase[i]) % 4;
+    drawBird(birds.px[i], birds.py[i], birds.facing[i], birds.pitch[i], f, debugMode && i === 0);
+  }
+
+  if (debugMode) {
+    const x0 = birds.px[0], y0 = birds.py[0];
+    ctx.strokeStyle = "rgba(255,255,255,0.5)";
+    ctx.beginPath(); ctx.arc(x0, y0, birds.cfg.radius, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = "rgba(239,68,68,0.6)";
+    ctx.beginPath(); ctx.arc(x0, y0, birds.cfg.sep_radius * birds.space[0], 0, TAU); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,0.85)";
+    for (const j of birds.debug.neighbors) {
+      ctx.beginPath(); ctx.arc(birds.px[j], birds.py[j], 2.2, 0, TAU); ctx.fill();
+    }
+    drawArrow(x0, y0, birds.debug.sep[0], birds.debug.sep[1], "#ef4444");
+    drawArrow(x0, y0, birds.debug.ali[0], birds.debug.ali[1], "#3b82f6");
+    drawArrow(x0, y0, birds.debug.coh[0], birds.debug.coh[1], "#22c55e");
+    drawArrow(x0, y0, birds.debug.goal[0], birds.debug.goal[1], "#f59e0b");
+    ctx.fillStyle = "#f59e0b";
+    ctx.beginPath(); ctx.arc(birds.debug.gpos[0], birds.debug.gpos[1], 2.5, 0, TAU); ctx.fill();
+  }
+
+  statsEl.textContent = `Mean bird speed: ${(spdSum / birds.n).toFixed(1)} px/s | Scared fish: ${scaredCount}/${fish.n}`;
+}
+
+let lastTs = 0, acc = 0;
+function loop(ts) {
+  if (!lastTs) lastTs = ts;
+  acc += Math.min((ts - lastTs) / 1000, 0.1);
+  lastTs = ts;
+  while (acc >= DT) {
+    let threat = null;
+    if (skimTimer >= 0) {
+      const frac = skimTimer / 1.5;
+      threat = [420 + (200 - 420) * frac, 176];
+      skimTimer += DT;
+      if (skimTimer > 1.5) skimTimer = -1;
+    } else if (mouseDown && mousePos[1] >= WATER_Y - 12) {
+      threat = mousePos;
+    }
+    birds.step(simTime, DT, rulesOn, null);
+    fish.step(simTime, DT, rulesOn, threat);
+    simTime += DT;
+    acc -= DT;
+  }
+  render();
+  requestAnimationFrame(loop);
+}
+
+canvas.addEventListener("pointerdown", e => { mouseDown = true; updateMouse(e); });
+window.addEventListener("pointerup", () => { mouseDown = false; });
+canvas.addEventListener("pointermove", updateMouse);
+function updateMouse(e) {
+  const rect = canvas.getBoundingClientRect();
+  mousePos = [(e.clientX - rect.left) * (480 / rect.width), (e.clientY - rect.top) * (268 / rect.height)];
+}
+
+document.getElementById("btnDebug").onclick = () => {
+  debugMode = !debugMode;
+  document.getElementById("btnDebug").classList.toggle("active", debugMode);
+};
+document.getElementById("btnRules").onclick = () => {
+  rulesOn = !rulesOn;
+  const b = document.getElementById("btnRules");
+  b.textContent = `Boids Rules: ${rulesOn ? "ON" : "OFF"}`;
+  b.classList.toggle("active", rulesOn);
+};
+document.getElementById("btnSkim").onclick = () => { skimTimer = 0; };
+document.getElementById("btnReset").onclick = () => { resetSim(); };
+window.addEventListener("keydown", e => {
+  if (e.code === "Space") { e.preventDefault(); document.getElementById("btnDebug").click(); }
+});
+
+resetSim();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+env/
+
+# Flet / Flutter build output
+build/
+*.app/
+*.AppImage
+*.dmg
+*.msi
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local runtime data (never commit user paths / config)
+*.log
+/tmp_render/
+scratch/
+sample_models/
+
+# Source models (inputs only, never repo content) and rendered/demo output.
+# Guards against committing game assets or generated sprite sheets.
+*.fbx
+*.glb
+*.gltf
+*.obj
+*.tga
+*.bmp
+/*.png
+/renders/
+/out/
+
+# Private local orchestration and environment data
+.archon/
+.env
+.env.*
+!.env.example
+.ruff_cache/
+*.recipe.json

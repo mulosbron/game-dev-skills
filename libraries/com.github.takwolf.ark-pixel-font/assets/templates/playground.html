@@ -1,0 +1,188 @@
+{% extends "layouts/base.html" %}
+{% block title %}{{ project.FAMILY_NAME_PREFIX }} - Playground{% endblock %}
+{% block style %}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        {% for font_size in options.FONT_SIZES %}
+        {% for width_mode in options.WIDTH_MODES %}
+        .font-{{ font_size }}px-{{ width_mode }} {
+            font-size: {{ font_size * 2 }}px;
+        }
+        {% for language_flavor, locale in manifest.LANGUAGE_FLAVOR_TO_LOCALE.items() %}
+        {% with font_family = project.FILE_NAME_PREFIX ~ '-' ~ font_size ~ 'px-' ~ width_mode ~ '-' ~ language_flavor %}
+        @font-face {
+            font-family: {{ font_family }};
+            src: url("{{ font_family }}.otf.woff2");
+        }
+        .font-{{ font_size }}px-{{ width_mode }}:lang({{ locale }}) {
+            font-family: {{ font_family }}, sans-serif;
+        }
+        {% endwith %}
+        {% endfor %}
+        {% endfor %}
+        {% endfor %}
+        .toolbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+        }
+        .options-group {
+            height: 36px;
+            display: flex;
+            flex-direction: row;
+            background-color: #ffd339;
+        }
+        .option {
+            height: 100%;
+            margin-left: 24px;
+            margin-right: 24px;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            color: #4b4b4b;
+            font-family: {{ project.FILE_NAME_PREFIX }}-12px-monospaced-latin, sans-serif;
+            font-size: 24px;
+            line-height: 36px;
+        }
+        .option input[type="radio"] {
+            display: none;
+        }
+        .option input[type="radio"] + span {
+            width: 10px;
+            height: 10px;
+            margin-left: 12px;
+            margin-right: 12px;
+            border-width: 2px;
+            border-color: #4b4b4b;
+            border-style: solid;
+        }
+        .option input[type="radio"]:checked + span {
+            background-color: #4b4b4b;
+        }
+        .content {
+            position: fixed;
+            top: 144px;
+            bottom: 0;
+            left: 0;
+            right: 0;
+        }
+        .content textarea {
+            width: 100%;
+            height: 100%;
+            padding: 24px;
+            color: #4b4b4b;
+            outline: none;
+            border: none;
+            resize: none;
+        }
+    </style>
+{% endblock %}
+{% block body %}
+    <div class="toolbar">
+        <div class="options-group">
+            {% for font_size in options.FONT_SIZES %}
+            <label class="option">
+                <input id="radio-font-size-{{ font_size }}" name="font_size" type="radio" onchange="onFontSizeChange('{{ font_size }}')">
+                <span></span>
+                {{ font_size }}px
+            </label>
+            {% endfor %}
+        </div>
+        <div class="options-group" style="background-color: #94e34a;">
+            {% for width_mode in options.WIDTH_MODES %}
+            <label class="option">
+                <input id="radio-width-mode-{{ width_mode }}" name="width_mode" type="radio" onchange="onWidthModeChange('{{ width_mode }}')">
+                <span></span>
+                {{ width_mode }}
+            </label>
+            {% endfor %}
+        </div>
+        <div class="options-group" style="background-color: #6ebdff;">
+            {% for language_flavor, locale in manifest.LANGUAGE_FLAVOR_TO_LOCALE.items() %}
+            <label class="option">
+                <input id="radio-locale-{{ locale }}" name="locale" type="radio" onchange="onLocaleChange('{{ locale }}')">
+                <span></span>
+                {{ language_flavor.replace('_', '-') }}
+            </label>
+            {% endfor %}
+        </div>
+         <div class="options-group" style="background-color: #dac8ff;">
+            <label class="option">
+                <input id="radio-text-direction-horizontal" name="text-direction" type="radio" onchange="onTextDirectionChange('horizontal')">
+                <span></span>
+                horizontal
+            </label>
+             <label class="option">
+                <input id="radio-text-direction-vertical" name="text-direction" type="radio" onchange="onTextDirectionChange('vertical')">
+                <span></span>
+                vertical
+            </label>
+        </div>
+    </div>
+    <label class="content">
+        <textarea id="input-box"></textarea>
+    </label>
+    <script type="module">
+        const PLACEHOLDERS = {
+            'en': 'Please type something',
+            'zh-Hans': '请随便写点什么',
+            'zh-Hant': '請隨便寫點什麼',
+            'zh-Hant-HK': '請隨便寫點什麼',
+            'zh-Hant-TW': '請隨便寫點什麼',
+            'ja': '何か入力してください',
+            'ko': '아무 글이나 입력해 보세요',
+        }
+
+        const settings = {
+            fontSize: 12,
+            widthMode: 'proportional',
+            locale: 'zh-Hans',
+            textDirection: 'horizontal',
+        }
+        const json = localStorage.getItem('{{ project.FILE_NAME_PREFIX }}-font:settings:playground')
+        if (json) {
+            Object.assign(settings, JSON.parse(json))
+        }
+
+        const inputBox = document.getElementById('input-box')
+
+        window.applySettings = () => {
+            localStorage.setItem('{{ project.FILE_NAME_PREFIX }}-font:settings:playground', JSON.stringify(settings))
+            inputBox.className = `font-${settings.fontSize}px-${settings.widthMode}`
+            inputBox.style.writingMode = settings.textDirection === 'vertical' ? 'vertical-rl' : 'horizontal-tb'
+            inputBox.setAttribute('lang', settings.locale)
+            inputBox.placeholder = PLACEHOLDERS[settings.locale]
+        }
+
+        window.onFontSizeChange = fontSize => {
+            settings.fontSize = fontSize
+            window.applySettings()
+        }
+
+        window.onWidthModeChange = widthMode => {
+            settings.widthMode = widthMode
+            window.applySettings()
+        }
+
+        window.onLocaleChange = locale => {
+            settings.locale = locale
+            window.applySettings()
+        }
+
+        window.onTextDirectionChange = textDirection => {
+            settings.textDirection = textDirection
+            window.applySettings()
+        }
+
+        document.getElementById(`radio-font-size-${settings.fontSize}`).checked = true
+        document.getElementById(`radio-width-mode-${settings.widthMode}`).checked = true
+        document.getElementById(`radio-locale-${settings.locale}`).checked = true
+        document.getElementById(`radio-text-direction-${settings.textDirection}`).checked = true
+        window.applySettings()
+    </script>
+{% endblock %}

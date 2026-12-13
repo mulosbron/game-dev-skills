@@ -1,0 +1,38 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      - run: pytest -q
+
+  # Build the from-source distribution artifacts (wheel + sdist) on every push so
+  # regressions in packaging metadata surface early. These are the primary release
+  # artifacts; platform binaries are built best-effort in release.yml on a tag.
+  dist:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build
+      - run: python -m build
+      - run: python -m pip install dist/*.whl && framemill --help
+      - uses: actions/upload-artifact@v4
+        with:
+          name: framemill-dist
+          path: dist/*

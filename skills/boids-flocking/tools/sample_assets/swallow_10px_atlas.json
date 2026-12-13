@@ -1,0 +1,112 @@
+{
+  "kind": "swallow",
+  "facing": "right",
+  "cell_width": 14,
+  "cell_height": 12,
+  "rows_pitch_deg": [
+    -15,
+    0,
+    15
+  ],
+  "cols_frames": 4,
+  "upscale": 1,
+  "image": "swallow_10px_sheet.png",
+  "frames": [
+    {
+      "pitch_deg": -15,
+      "frame_index": 0,
+      "x": 0,
+      "y": 0,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": -15,
+      "frame_index": 1,
+      "x": 14,
+      "y": 0,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": -15,
+      "frame_index": 2,
+      "x": 28,
+      "y": 0,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": -15,
+      "frame_index": 3,
+      "x": 42,
+      "y": 0,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 0,
+      "x": 0,
+      "y": 12,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 1,
+      "x": 14,
+      "y": 12,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 2,
+      "x": 28,
+      "y": 12,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 0,
+      "frame_index": 3,
+      "x": 42,
+      "y": 12,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 0,
+      "x": 0,
+      "y": 24,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 1,
+      "x": 14,
+      "y": 24,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 2,
+      "x": 28,
+      "y": 24,
+      "w": 14,
+      "h": 12
+    },
+    {
+      "pitch_deg": 15,
+      "frame_index": 3,
+      "x": 42,
+      "y": 24,
+      "w": 14,
+      "h": 12
+    }
+  ]
+}

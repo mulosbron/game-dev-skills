@@ -1,0 +1,7 @@
+{
+    "name": "game-dev-skills",
+    "version": "1.0.0",
+    "description": "Unified Game Dev & Asset Forge hub (113 top-level skills + 251 studio/engine/Blender sub-skills, 18 hierarchical agent specs, 9 offline JSON catalogs, 44 Reverse-DNS libraries, 6 asset collections, 44 Python CLI tools) covering Godot 4, C++ engines (The Forge, Jolt, Ozz, Recast, Effekseer), multiplayer (Colyseus), 3D/Blender/PBR (MCP, Kiln, Polyspoon, TripoSR, MeshSplatting, Material Maker, Asset Harmonizer), 2D/2.5D pixel art & VFX (Agent Sprite Forge v0.7, Xprite Pixelate), and RL game AI (Game Autoresearch Bench).",
+    "skills": "./skills/",
+    "agents": "./agents/"
+}

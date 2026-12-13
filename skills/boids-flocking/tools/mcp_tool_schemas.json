@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "toolkit": "boids-2d-flocking-skillset",
+  "tools": [
+    {
+      "name": "scale_boids_parameters",
+      "description": "Scales reference 2D boids parameters (10 px swallows or 11 px fish) to match a game's target sprite size, scene dimensions, and water surface Y coordinate, outputting JSON, Godot 4 GDScript, or Unity C#.",
+      "cli_command": "python3 tools/scale_params.py --preset {preset} --sprite-px {sprite_px} --format {format}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "preset": {
+            "type": "string",
+            "enum": ["swallows", "fish"],
+            "description": "Reference species preset to scale."
+          },
+          "sprite_px": {
+            "type": "number",
+            "minimum": 4,
+            "description": "Target sprite length in art pixels."
+          },
+          "scene_w": {
+            "type": "number",
+            "description": "Optional scene width in art pixels to re-center swing and soft walls."
+          },
+          "scene_h": {
+            "type": "number",
+            "description": "Optional scene height in art pixels."
+          },
+          "water_y": {
+            "type": "number",
+            "description": "Optional water surface Y coordinate (y-down)."
+          },
+          "format": {
+            "type": "string",
+            "enum": ["json", "gdscript", "csharp"],
+            "default": "json"
+          }
+        },
+        "required": ["preset", "sprite_px"]
+      }
+    },
+    {
+      "name": "run_boids_benchmark",
+      "description": "Runs the headless 18 s warm-up + 12 s benchmark suite verifying separation ON/OFF, bird speed profile, flip stability, fish threat skim depth/recovery, and spatial grid equivalence.",
+      "cli_command": "python3 scripts/python/verify_benchmarks.py --seed {seed} --json",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "seed": {
+            "type": "integer",
+            "default": 7,
+            "description": "Deterministic PRNG seed for the benchmark run."
+          }
+        }
+      }
+    },
+    {
+      "name": "generate_boids_spritesheet",
+      "description": "Generates a crisp 3-pitch (-15, 0, +15 deg whole-pixel column shift) x 4-frame wing-flap/tail-swish pixel-art PNG sprite sheet and JSON atlas for swallows or fish.",
+      "cli_command": "python3 tools/generate_pixel_sprites.py --kind {kind} --out-png {out_png}",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["swallow", "fish"]
+          },
+          "out_png": {
+            "type": "string",
+            "description": "Destination path for the PNG sprite sheet."
+          },
+          "dark": { "type": "string", "description": "Optional hex color for dark silhouette." },
+          "mid": { "type": "string", "description": "Optional hex color for mid tone." },
+          "light": { "type": "string", "description": "Optional hex color for light belly." },
+          "accent": { "type": "string", "description": "Optional hex color for accent." },
+          "upscale": { "type": "integer", "minimum": 1, "default": 1 }
+        },
+        "required": ["kind", "out_png"]
+      }
+    }
+  ]
+}
