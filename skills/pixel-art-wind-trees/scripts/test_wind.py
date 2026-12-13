@@ -68,13 +68,23 @@ class WindMath(unittest.TestCase):
             self.assertLessEqual(dy, 0)
 
     def test_pose_changes_at_most_ten_times_a_second(self):
-        # Poses are sampled on a 0.1 s clock, so within one tick the pose is constant.
+        # Poses sampled on the 0.1 s POSE_TIME clock stay constant within each tick
+        # and transition at most 10 times across a full 1.0 s gust window.
         tick = wt.POSE_TIME
-        t0 = 7.0
-        pose = wt.clump_offset((90.0, 60.0), 1.0, math.floor(t0 / tick) * tick, 0.0)
-        for k in range(10):
-            t = t0 + k * tick / 10
-            self.assertEqual(wt.clump_offset((90.0, 60.0), 1.0, math.floor(t / tick) * tick, 0.0), pose)
+        t_start = 0.8
+        prev = None
+        transitions = 0
+        distinct_poses = set()
+        for frame in range(60):
+            t = t_start + frame / 60.0
+            snapped = math.floor(t / tick) * tick
+            pose = wt.clump_offset((20.0, 40.0), 1.0, snapped, 0.0)
+            distinct_poses.add(pose)
+            if prev is not None and pose != prev:
+                transitions += 1
+            prev = pose
+        self.assertGreater(len(distinct_poses), 1, "Expected wind pose to change during active gust")
+        self.assertLessEqual(transitions, 10)
 
 
 class Splitter(unittest.TestCase):

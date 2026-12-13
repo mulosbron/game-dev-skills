@@ -145,7 +145,7 @@ def _check_env() -> dict[str, Any]:
         "library_path": str(LIBRARY_DIR),
         "xprite_module_ready": bool(module_found),
         "xprite_module_path": module_found,
-        "install_hint": "npm install @xprite/pixelate  # run inside D:\\agentskills\\game-dev-skills",
+        "install_hint": "npm install @xprite/pixelate  # run inside the game-dev-skills repository root",
     }
 
 

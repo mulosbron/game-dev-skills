@@ -198,5 +198,9 @@ def run_all_tests() -> None:
     print("ALL PIPELINE TESTS PASSED.")
 
 
+def test_sprite_scene_extractor_pipeline() -> None:
+    run_all_tests()
+
+
 if __name__ == "__main__":
     run_all_tests()

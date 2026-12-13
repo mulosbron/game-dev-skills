@@ -9,7 +9,7 @@ import unittest
 import numpy as np
 
 from generate_demo_scene import build_demo_engine, make_pixel_tree
-from pond_water_engine import LOOP, LayerFlags, build_ripple_frames, phase
+from pond_water_engine import LOOP, LayerFlags, PondWaterEngine, TreeInstance, build_ripple_frames, phase
 
 
 class TestPondWaterSpec(unittest.TestCase):
@@ -52,8 +52,22 @@ class TestPondWaterSpec(unittest.TestCase):
 
     def test_reflection_height_for_80px_sprite(self) -> None:
         sp = make_pixel_tree(80, 44)
-        reflected_rows = sum(1 for r in range(100) if int(math.floor(r / 0.55)) < sp.shape[0])
-        self.assertEqual(reflected_rows, 44)
+        h, w = 96, 80
+        water = np.zeros((h, w), dtype=bool)
+        water[10:, 8:72] = True
+        ground = np.full((h, w, 3), 120, dtype=np.uint8)
+        tree = TreeInstance(x0=18, base_y=10, sprite_fn=lambda _t: sp)
+        eng = PondWaterEngine(ground=ground, water=water, filled=water, trees=(tree,), dark_cut=40.0)
+        tones = eng.render_tone_buffer(
+            0.0,
+            flags=LayerFlags(depth=False, sky=False, reflections=True, edges=False, back_bank=False, life=False),
+        )
+        reflected_rows = np.flatnonzero((tones < 2).any(axis=1))
+        self.assertGreater(len(reflected_rows), 0)
+        self.assertEqual(int(reflected_rows.min()), 10)
+        self.assertLessEqual(int(reflected_rows.max()), 10 + 44 - 1)
+        # Rows past base_y + ceil(80 * 0.55) = 54 must remain unreflected (tone 2)
+        self.assertTrue(np.all(tones[10 + 44 :] == 2))
 
     def test_damp_ground_82_percent_and_outside_water(self) -> None:
         self.assertEqual(int(np.count_nonzero(self.engine.damp & self.engine.water)), 0)
